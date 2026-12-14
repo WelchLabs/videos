@@ -1833,7 +1833,7 @@ class P53(InteractiveScene):
 
 
 # ============================================================================= P56-58
-class P56_58b(InteractiveScene):
+class P56_58c(InteractiveScene):
     # --- toggles -------------------------------------------------------------------------------------------
     show_text = True            # titles as manim Text. False: add them in post
     left_sync = True            # left side's single pass is stretched so both sides finish together

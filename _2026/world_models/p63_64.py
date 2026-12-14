@@ -28,6 +28,7 @@ import os
 from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageEnhance
 from manimlib import *
 
 # ----------------------------------------------------------------------------- config
@@ -169,6 +170,33 @@ RECTS = {
 }
 
 
+# The render pushes image contrast / saturation, which is too much on the magma depth maps. They're toned down
+# before loading (adjusted copies are cached in _p63_64_cache/ next to this file, one per setting, so changing a
+# number just makes new copies). 1.0 = leave alone.
+DEPTH_SATURATION = 0.80     # < 1 pulls the color back
+DEPTH_CONTRAST = 0.90       # < 1 flattens (lifts the darks, lowers the brights)
+DEPTH_GAMMA = 1.00          # > 1 brightens the midtones, < 1 darkens them
+CACHE = Path(__file__).resolve().parent / "_p63_64_cache"
+
+
+def toned(path, saturation=1.0, contrast=1.0, gamma=1.0):
+    """Path of a copy of the image with saturation / contrast / gamma applied (the original if all are 1)."""
+    path = Path(path)
+    if (saturation, contrast, gamma) == (1.0, 1.0, 1.0) or not path.exists():
+        return path
+    out = CACHE / f"{path.parent.name}_{path.stem}_s{saturation:.2f}_c{contrast:.2f}_g{gamma:.2f}.png"
+    if not out.exists() or out.stat().st_mtime < path.stat().st_mtime:
+        CACHE.mkdir(exist_ok=True)
+        with Image.open(path) as src:
+            im = src.convert("RGB")
+        if gamma != 1.0:
+            im = Image.fromarray((255 * (np.asarray(im) / 255.0) ** (1.0 / gamma) + 0.5).astype(np.uint8))
+        im = ImageEnhance.Color(im).enhance(saturation)
+        im = ImageEnhance.Contrast(im).enhance(contrast)
+        im.save(out)
+    return out
+
+
 def load_image(path):
     """ImageMobject that doesn't keep its file handle open; a grey 4:3 placeholder if the file is missing."""
     path = Path(path)
@@ -192,7 +220,8 @@ def place_px(im, x, y, h):
 
 def make_view(key, rect_key):
     """Group(image, depth map) placed at RECTS[rect_key]."""
-    g = Group(*[load_image(f) for f in VIEW_FILES[key]])
+    image, depth = VIEW_FILES[key]
+    g = Group(load_image(image), load_image(toned(depth, DEPTH_SATURATION, DEPTH_CONTRAST, DEPTH_GAMMA)))
     for im, r in zip(g, RECTS[rect_key]):
         place_px(im, *r)
     return g
@@ -235,7 +264,7 @@ def pose(kind, dx=0.0, dy=0.0):
 
 
 # ----------------------------------------------------------------------------- the scene
-class P63_64(InteractiveScene):
+class P63_64b(InteractiveScene):
     # --- timings (seconds) ---------------------------------------------------------------------------------
     fade_time = 1.5           # beat 1 fade in
     intro_hold = 4.0          # prompt -> ATLAS -> [360 video in Premiere]
