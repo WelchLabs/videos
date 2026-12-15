@@ -11,10 +11,16 @@ P17: our version of the Artificial Analysis Intelligence Index chart from Xiaomi
   beat 2  pause, then Claude Opus 4.6 and Claude Sonnet 4.6 turn red
   beat 3  the quote writes on underneath
 
+P19 (class P19): two parts. Storyboards p17_22-03 and -04.
+  part 1  a timeline 2018 -> 2025 with year marks draws on, then GPT-1 .. GPT-4 land on their release dates with
+          their parameter counts; pause; OpenAI o1 comes in (yellow). Then everything clears.
+  part 2  supervised learning vs reinforcement learning, the whole panel coming in at once
+
 The scores are read off the chart in the announcement (values printed in the bars). Positions are storyboard pixels
 (1920x1080). Timings are class attributes on P17.
 """
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -187,4 +193,193 @@ class P17(Scene):
         lines = quote()
         self.play(LaggedStart(*[Write(line, stroke_width=1.0, lag_ratio=0.08) for line in lines], lag_ratio=0.9),
                   run_time=self.QUOTE_IN)
+        self.wait(self.END_HOLD)
+
+
+# ============================================================================= P19
+WHITE_INK = "#ffffff"
+YELLOW_HL = "#fcc947"
+GREEN_OK = "#419c52"
+RED_NO = "#d73b2f"
+
+
+def serif_at(string, size, x, y, color=FRESH_TAN):
+    """STIX medium italic with its left edge at x and its baseline at y (pixels)."""
+    full = Text("H" + string, font=QUOTE_FONT, slant=ITALIC, weight="MEDIUM", font_size=48)
+    full.scale(QUOTE_CAP * size * PX / full[0].get_height())
+    t = VGroup(*full[1:])
+    t.shift(np.array([P(x, 0)[0] - t.get_left()[0], P(0, y)[1] - full[0].get_bottom()[1], 0.0]))
+    return t.set_fill(color, 1).set_stroke(width=0)
+
+
+def stroke(mob, color, px, opacity=1.0):
+    return mob.set_fill(opacity=0).set_stroke(color, px * STROKE_PER_PX, opacity)
+
+
+def arrow_head(tip, direction, length, half_width, notch, color):
+    """Notched arrowhead as in the storyboards. tip in pixels; direction a pixel-space unit vector (y down);
+    notch = distance from the tip to the notch at the back."""
+    tip, u = np.array(tip, float), np.array(direction, float)
+    n = np.array([-u[1], u[0]])
+    pts = [tip, tip - length * u + half_width * n, tip - notch * u, tip - length * u - half_width * n]
+    return Polygon(*[P(*q) for q in pts]).set_fill(color, 1).set_stroke(width=0)
+
+
+def elbow(points, radius):
+    """Open path through pixel points with rounded corners."""
+    pts = [np.array(q, float) for q in points]
+    path = VMobject()
+    path.start_new_path(P(*pts[0]))
+    for a, corner, b in zip(pts, pts[1:], pts[2:]):
+        u_in = (corner - a) / np.linalg.norm(corner - a)
+        u_out = (b - corner) / np.linalg.norm(b - corner)
+        path.add_line_to(P(*(corner - radius * u_in)))
+        path.add_quadratic_bezier_curve_to(P(*corner), P(*(corner + radius * u_out)))
+    path.add_line_to(P(*pts[-1]))
+    return path
+
+
+# ----------------------------------------------------------------------------- part 1: timeline
+LINE_Y, LINE_X0, LINE_X1 = 549.66, 154.24, 1742.57
+YEARS = range(2018, 2026)
+YEAR_X0, YEAR_PITCH = 215.0, 210.0              # x of Jan 1 2018, pixels per year
+NAME_SIZE_19, SUB_SIZE_19 = 40, 26
+NAME_WEIGHT_19 = "SEMIBOLD"                     # MEDIUM / SEMIBOLD / ULTRABOLD are the installed Open Sans weights
+AXIS_PX, STEM_PX = 2.75, 2.25                   # stroke of the line + ticks, and of the stems
+TICK_DOWN, YEAR_SIZE = 10, 22                   # ticks hang below the line; size of the year numbers
+ABOVE = (469.3, 503.94)                         # baselines of name, second line when the label is above the line
+BELOW = (635.27, 669.91)                        # ... and below
+FOOTNOTE = ("*GPT-4 parameter count reports have not been confirmed by OpenAI", 17, 1890, 1042.55)   # right edge, baseline
+
+# name, release date, second line, side, name color
+TIMELINE_MODELS = [
+    ("GPT-1", date(2018, 6, 11), "117M Parameters", "below", WHITE_INK),
+    ("GPT-2", date(2019, 2, 14), "1.5B Parameters", "above", WHITE_INK),
+    ("GPT-3", date(2020, 5, 28), "175B Parameters", "below", WHITE_INK),
+    ("GPT-4", date(2023, 3, 14), "1T+ Parameters*", "above", WHITE_INK),
+    ("OpenAI o1", date(2024, 9, 12), "Reasoning Model", "below", YELLOW_HL),
+]
+
+
+def date_x(d):
+    year_start, next_year = date(d.year, 1, 1), date(d.year + 1, 1, 1)
+    return YEAR_X0 + YEAR_PITCH * (d.year - YEARS[0] + (d - year_start).days / (next_year - year_start).days)
+
+
+def build_timeline():
+    """-> dict: line, tip, ticks, years (labels), models: list of dict(dot, stem, name, sub), footnote."""
+    line = stroke(Line(P(LINE_X0, LINE_Y), P(LINE_X1, LINE_Y)), CHILL_BROWN, AXIS_PX)
+    tip = arrow_head((1756, LINE_Y), (1, 0), 18, 7.4, 13.7, CHILL_BROWN)
+    ticks, years = VGroup(), VGroup()
+    for k, year in enumerate(YEARS):
+        x = YEAR_X0 + k * YEAR_PITCH
+        ticks.add(stroke(Line(P(x, LINE_Y), P(x, LINE_Y + TICK_DOWN)), CHILL_BROWN, AXIS_PX))     # down only
+        years.add(centered(str(year), YEAR_SIZE, LINE_Y + TICK_DOWN + 9 + CAP * YEAR_SIZE, x=x, weight="MEDIUM",
+                           color=CHILL_BROWN))
+    models = []
+    for name, when, sub, side, color in TIMELINE_MODELS:
+        x = date_x(when)
+        name_y, sub_y = ABOVE if side == "above" else BELOW
+        dot = Circle(radius=8 * PX).set_fill(color, 1).set_stroke(width=0).move_to(P(x, LINE_Y))
+        if side == "above":
+            stem = Line(P(x, LINE_Y - 8), P(x, sub_y + 14))
+        else:
+            stem = Line(P(x, LINE_Y + 8), P(x, name_y - CAP * NAME_SIZE_19 - 10))
+        models.append(dict(                          # name and second line share a left edge, at the stem
+            dot=dot, stem=stroke(stem, CHILL_BROWN, STEM_PX, 0.8),
+            name=px_text(name, NAME_SIZE_19, x - 2, name_y, weight=NAME_WEIGHT_19, color=color),
+            sub=px_text(sub, SUB_SIZE_19, x - 1, sub_y, weight="NORMAL", color=CHILL_BROWN)))
+    note = px_text(FOOTNOTE[0], FOOTNOTE[1], 0, FOOTNOTE[3], weight="NORMAL", color=CHILL_BROWN)
+    note.shift((P(FOOTNOTE[2], 0)[0] - note.get_right()[0]) * RIGHT)        # right edge at FOOTNOTE[2]
+    return dict(line=line, tip=tip, ticks=ticks, years=years, models=models, footnote=note)
+
+
+def model_in(m):
+    """A model lands on the timeline: dot pops, stem draws out to the label, label fades in. -> list of animations
+    (time them individually with at(); a nested group doesn't pass its timing down)."""
+    side = np.sign(m["name"].get_center()[1] - m["dot"].get_center()[1])
+    return [GrowFromCenter(m["dot"]), ShowCreation(m["stem"]),
+            FadeIn(m["name"], shift=10 * PX * side * UP), FadeIn(m["sub"], shift=10 * PX * side * UP)]
+
+
+# ----------------------------------------------------------------------------- part 2: supervised vs RL
+def llm_box(x, y):
+    """The LLM box with its top-left corner at (x, y). -> (rect, label)"""
+    rect = RoundedRectangle(width=164.5 * PX, height=135.34 * PX, corner_radius=17.27 * PX)
+    stroke(rect, CHILL_BROWN, 4).move_to(P(x + 82.25, y + 67.67))
+    return rect, px_text("LLM", 50, x + 30.43, y + 86.01, weight="BOLD", color=CHILL_BROWN)
+
+
+def build_learning_panel():
+    """-> (strokes, fills): everything in p17_22-04, split into things to draw (lines, boxes, brackets) and things
+    to fade (text, arrowheads)."""
+    draw, fade = VGroup(), VGroup()
+    draw.add(stroke(Line(P(960, 130.75), P(960, 974.1)), CHILL_BROWN, 1.5))
+    fade.add(px_text("SUPERVISED LEARNING", 38, 263.35, 130.75, weight="BOLD", color=FRESH_TAN),
+             px_text("REINFORCEMENT LEARNING", 38, 1168.6, 130.75, weight="BOLD", color=YELLOW_HL))
+
+    # --- supervised: fixed text -> LLM -> predicts the next token
+    fade.add(px_text("FIXED TRAINING TEXT", 28, 351.6, 416.54, weight="BOLD", color=CHILL_BROWN))
+    draw.add(stroke(elbow([(673.09, 408.38), (756.4, 408.38), (756.4, 430.01)], 7.62), CHILL_BROWN, 2),
+             stroke(elbow([(237.96, 428.05), (237.96, 406.42), (335.57, 406.42)], 7.62), CHILL_BROWN, 2))
+    sentence = serif_at("The capital of France is Paris", 42, 234.77, 485.38)
+    sentence[-5:].set_fill(GREEN_OK)
+    fade.add(sentence)
+    draw.add(stroke(Line(P(448.14, 508.39), P(448.14, 544.79)), FRESH_TAN, 3))
+    fade.add(arrow_head((448.14, 558.55), (0, 1), 19.4, 7.93, 14.79, FRESH_TAN))
+    rect, label = llm_box(368.71, 582.04)
+    draw.add(rect, stroke(elbow([(546.22, 646.71), (714.74, 646.71), (714.74, 516.94)], 15), GREEN_OK, 2))
+    fade.add(label, arrow_head((714.74, 507.77), (0, -1), 12.93, 5.29, 9.86, GREEN_OK),
+             px_text("NEXT TOKEN", 23, 559.55, 678.11, weight="BOLD", color=GREEN_OK),
+             px_text("PREDICTION", 23, 562.03, 705.71, weight="BOLD", color=GREEN_OK))
+
+    # --- reinforcement: the LLM generates, outputs get graded
+    fade.add(px_text("GENERATED OUTPUTS", 28, 1383.57, 346.03, weight="BOLD", color=CHILL_BROWN))
+    draw.add(stroke(elbow([(1706.43, 337.88), (1789.74, 337.88), (1789.74, 359.51)], 7.62), CHILL_BROWN, 2),
+             stroke(elbow([(1271.3, 357.54), (1271.3, 335.91), (1368.91, 335.91)], 7.62), CHILL_BROWN, 2))
+    for box_y, arrow_y, text_y, answer in ((398.13, 465.8, 477.72, "Berlin"), (617.25, 684.92, 694.9, "Paris")):
+        rect, label = llm_box(1049.03, box_y)
+        draw.add(rect, stroke(Line(P(1234.58, arrow_y), P(1266.4, arrow_y)), CHILL_BROWN, 4))
+        fade.add(label, arrow_head((1284.75, arrow_y), (1, 0), 25.87, 10.57, 19.73, CHILL_BROWN),
+                 serif_at(f"The capital of France is {answer}", 36, 1305.8, text_y))
+    cross = VGroup(Line(P(1793.81, 457.07), P(1817.02, 480.28)), Line(P(1793.81, 480.28), P(1817.02, 457.07)))
+    check = VMobject().set_points_as_corners([P(1786.29, 682.88), P(1801.32, 697.91), P(1831.66, 667.56)])
+    draw.add(stroke(cross, RED_NO, 5), stroke(check, GREEN_OK, 5))
+    return draw, fade
+
+
+class P19(Scene):
+    default_camera_config = dict(background_color=BACKGROUND)
+    LINE_IN = 1.4             # the line draws, year marks follow it
+    MODEL_GAP = 0.7           # between GPT-1, 2, 3, 4 arriving
+    MODEL_IN = 0.9
+    HOLD_GPTS = 3.0           # the pause before o1
+    O1_IN = 1.0
+    HOLD_TIMELINE = 3.0
+    CLEAR = 0.8
+    PANEL_IN = 1.6            # part 2, everything at once
+    END_HOLD = 5.0
+
+    def construct(self):
+        # ---------------------------------------------------------------- part 1: timeline + GPT-1 .. GPT-4
+        t = build_timeline()
+        gpts, o1 = t["models"][:-1], t["models"][-1]
+        marks = [VGroup(tick, year) for tick, year in zip(t["ticks"], t["years"])]
+        self.play(ShowCreation(t["line"]), FadeIn(t["tip"], rate_func=squish_rate_func(smooth, 0.8, 1)),
+                  LaggedStart(*[FadeIn(m, shift=6 * PX * UP) for m in marks], lag_ratio=0.5),
+                  run_time=self.LINE_IN)
+        total = self.MODEL_GAP * (len(gpts) - 1) + self.MODEL_IN
+        self.play(*[at(anim, k * self.MODEL_GAP, k * self.MODEL_GAP + self.MODEL_IN, total)
+                    for k, m in enumerate(gpts) for anim in model_in(m)],
+                  at(FadeIn(t["footnote"]), total - self.MODEL_IN, total, total), run_time=total)
+        self.wait(self.HOLD_GPTS)
+
+        # ---------------------------------------------------------------- o1
+        self.play(*model_in(o1), run_time=self.O1_IN)
+        self.wait(self.HOLD_TIMELINE)
+
+        # ---------------------------------------------------------------- clear, part 2: everything at once
+        self.play(*[FadeOut(m) for m in self.mobjects], run_time=self.CLEAR)
+        draw, fade = build_learning_panel()
+        self.play(*[ShowCreation(m) for m in draw], *[FadeIn(m) for m in fade], run_time=self.PANEL_IN)
         self.wait(self.END_HOLD)
