@@ -4,7 +4,7 @@ directories:
   # base: "/Volumes/hot_1/Stephencwelch Dropbox/welch_labs/ai_book_vol_2/2_grokking/videos"
   # base: "/Users/stephen/Library/CloudStorage/Dropbox-Stephencwelch/welch_labs/world_models/hrt_integration_world_models/order_book_animation"
   # base: "/Volumes/hot_1/Stephencwelch Dropbox/welch_labs/ai_book_vol_2/4_jepa/videos"
-  base: "/Users/stephen/Library/CloudStorage/Dropbox-Stephencwelch/welch_labs/world_models/manim"
+  base: "/Users/stephen/Library/CloudStorage/Dropbox-Stephencwelch/welch_labs/progress_in_ai/manim"
   # base: "/Users/stephen/Dropbox-Stephencwelch/welch_labs/ai_book_vol_2/2_grokking/videos"
   subdirs:
     raster_images: "images/raster"
@@ -19,7 +19,7 @@ window:
   full_screen: False
 camera:
   resolution: (3840, 2160) #(7680, 4320) #(7680, 4320) #(3840, 2160) #
-  background_color: '#031e1e' ##063336' ##EFE5D1' #"#000000" #191519" #"#000000" ##FFFFFF"
+  background_color: '#021515' #f4ebd9' #'#021515' #'#031e1e' ##063336' ##EFE5D1' #"#000000" #191519" #"#000000" ##FFFFFF"
   fps: 30
   background_opacity: 1.0
 file_writer:

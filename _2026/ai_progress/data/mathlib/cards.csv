@@ -1,0 +1,162 @@
+layer,date,title,latex,involvement,confidence,evidence
+buzzard,2017-11,LINEAR MAPS,f(ax+by)=af(x)+bf(y),student: Kenny Lau,decl,linear_map
+buzzard,2018-01,COMPLEX NUMBERS,a+bi,author,commit,"feat(analysis/complex): complex numbers as a field; header: Buzzard, Carneiro"
+buzzard,2018-02,LOCALIZATION,S^{-1}R,student: Kenny Lau,file,algebra/localization.lean
+buzzard,2018-04,FREE GROUPS,F(S),student: Kenny Lau,decl,free_group
+buzzard,2018-06,POLYNOMIALS,a_nx^n+\cdots+a_1x+a_0,student: Chris Hughes,decl,polynomial
+buzzard,2018-07,ORBIT-STABILIZER THEOREM,"|G|=|G\cdot x|\,|G_x|",student: Chris Hughes,commit,feat(group_theory/group_action): group actions and orbit stabilizer (#204)
+buzzard,2018-08,QUOTIENT GROUPS,G/N,author,commit,feat(group_theory): adding basic theory of quotient groups
+buzzard,2018-08,INTEGERS MOD N,\mathbb{Z}/n\mathbb{Z},student: Chris Hughes,decl,zmod
+buzzard,2018-08,BINOMIAL THEOREM,(x+y)^n=\sum_{k=0}^n\binom{n}{k}x^ky^{n-k},student: Chris Hughes,commit,feat(data/nat/binomial): the binomial theorem (#214)
+buzzard,2018-09,NOETHERIAN RINGS,I_1 \subseteq I_2 \subseteq I_3 \subseteq \cdots,coauthor,commit,"ring_theory/noetherian.lean; header: Carneiro, Buzzard"
+buzzard,2018-09,MATRICES,\begin{pmatrix} a & b \\ c & d \end{pmatrix},author,commit,"feat(ring_theory/matrix): (finally!) adding matrices (#334); he committed it; commit says joint work by Arlt, Shi, Leather, Morrison, Commelin, Lau, Holzl, Carneiro"
+buzzard,2018-09,TENSOR PRODUCTS,M \otimes_R N,student: Kenny Lau,file,linear_algebra/tensor_product.lean
+buzzard,2018-10,QUADRATIC RECIPROCITY,\left(\frac{p}{q}\right)\left(\frac{q}{p}\right)=(-1)^{\frac{p-1}{2}\frac{q-1}{2}},student: Chris Hughes,file,data/zmod/quadratic_reciprocity.lean
+buzzard,2018-10,EXPONENTIAL AND TRIG,e^{i\theta}=\cos\theta+i\sin\theta,student: Chris Hughes,fuzzy,exp / sin (Chris Hughes)
+buzzard,2018-10,DETERMINANTS,"\det(AB)=\det A\,\det B",student: Chris Hughes,fuzzy,det
+buzzard,2018-10,CHARACTERISTIC P,(x+y)^p=x^p+y^p,student: Kenny Lau,commit,feat(algebra/char_p): define the characteristic of a semiring
+buzzard,2019-01,SYLOW THEOREMS,|G|=p^n m,student: Chris Hughes,file,group_theory/sylow.lean
+buzzard,2019-01,HILBERT BASIS THEOREM,R[x],student: Kenny Lau,commit,feat(ring_theory/polynomial): hilbert basis theorem
+buzzard,2019-01,ADJOINING ROOTS,K[x]/(f),student: Chris Hughes,commit,feat(ring_theory/adjoin_root) (#603)
+buzzard,2019-02,SUM OF TWO SQUARES,p=a^2+b^2,student: Chris Hughes,file,number_theory/sum_two_squares.lean
+buzzard,2019-02,GAUSSIAN INTEGERS,\mathbb{Z}[i],student: Chris Hughes,file,data/gaussian_int.lean
+buzzard,2019-03,ISOMORPHISMS,G \cong H,author,commit,feat(data/equiv/algebra): add add_equiv and mul_equiv (#789)
+buzzard,2019-03,HYPERREALS,\mathbb{R}^*,student: Abhimanyu Pallavi Sudhir,decl,hyperreal
+buzzard,2019-04,FUNDAMENTAL THEOREM OF ALGEBRA,p(z)=0,student: Chris Hughes,fuzzy,complex.exists_root
+buzzard,2019-06,INTEGRAL CLOSURE,,student: Kenny Lau,commit,feat(ring_theory/integral_closure) (#1087)
+buzzard,2019-07,GROUP HOMOMORPHISMS,f(xy)=f(x)f(y),author,commit,feat(algebra/group/hom): bundled monoid and group homs (#1271)
+buzzard,2019-07,DIMENSION,\dim V,student: Chris Hughes,commit,feat(linear_algebra/finite_dimensional) (#1157)
+buzzard,2019-08,BILINEAR FORMS,"B(x,y)",student: Andreas Swerdlow,commit,bilin_form first declared by git user amswerdlow; listed as a 2018 Buzzard summer student - confirm the name match
+buzzard,2019-09,THIRD ISOMORPHISM THEOREM,(G/N)/(H/N) \cong G/H,student: Amelia Livingston,commit,quotient_group.quotient_quotient_equiv_quotient (short-name match)
+buzzard,2019-10,SUM OF FOUR SQUARES,n=a^2+b^2+c^2+d^2,student: Chris Hughes,file,number_theory/sum_four_squares.lean
+buzzard,2019-11,RIESZ'S LEMMA,,student: Jean Lo,commit,feat(analysis/normed_space): Riesz lemma (#1642)
+buzzard,2020-01,EXTENDED REALS,"[-\infty,\infty]",author,commit,feat(data/real/ereal) (#1703); sole header author
+buzzard,2020-03,CHAIN COMPLEXES,\cdots \to C_{n+1} \to C_n \to C_{n-1} \to \cdots,coauthor,commit,feat(algebra/homology): chain complexes (#2174)
+buzzard,2020-05,LAGRANGE INTERPOLATION,p(x)=\sum_i y_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j},student: Kenny Lau,commit,feat(linear_algebra/lagrange) (#2764)
+buzzard,2020-06,EISENSTEIN'S CRITERION,,student: Chris Hughes,commit,feat(ring_theory/eisenstein_criterion) (#2946)
+buzzard,2020-06,SEMIDIRECT PRODUCTS,N \rtimes H,student: Chris Hughes,commit,feat(group_theory/semidirect_product)
+buzzard,2020-06,SEPARABLE POLYNOMIALS,"\gcd(f,f')=1",student: Kenny Lau,commit,feat(field_theory/separable) (#3155)
+buzzard,2020-07,DISCRETE VALUATION RINGS,x = u\varpi^n,author,commit,feat(ring_theory/discrete_valuation_ring): add DVR (#3476); sole header author
+buzzard,2020-07,VALUATIONS,v(xy)=v(x)v(y),header,file,"ring_theory/valuation/basic.lean, header: Buzzard, Commelin, Massot (from the perfectoid project; committed by Commelin)"
+buzzard,2020-07,TOWER LAW,"[M:K]=[M:L]\,[L:K]",student: Kenny Lau,commit,feat(field_theory/tower): tower law (#3355)
+buzzard,2020-07,SPLITTING FIELDS,,student: Kenny Lau,commit,feat(field_theory/splitting_field): definition of splitting field (#3272)
+buzzard,2020-08,SUBRINGS,S \subseteq R,author,commit,feat(ring_theory/bundled_subring): add bundled subrings (#3886)
+buzzard,2020-08,STRUCTURE SHEAF,"\mathcal{O}_{\mathrm{Spec}\,R}",coauthor,commit,feat(algebraic_geometry): structure sheaf on Spec R (#3907)
+buzzard,2020-08,SCHEMES,"(X,\mathcal{O}_X)",coauthor,commit,feature(algebraic_geometry/Scheme): the category of schemes (#3961)
+buzzard,2020-08,ALGEBRAIC CLOSURE,\overline{K},student: Kenny Lau,decl,algebraic_closure
+buzzard,2020-10,CHEBYSHEV POLYNOMIALS,T_n(\cos\theta)=\cos n\theta,student: Jujian Zhang,commit,feat(ring_theory/polynomial/chebyshev)
+buzzard,2020-11,IMO 1964 Q1,7 \mid 2^n-1,author,commit,feat(archive/imo): formalize IMO 1964 problem 1 (#4935)
+buzzard,2020-11,SEMINORMS,p(x+y) \le p(x)+p(y),student: Jean Lo,commit,feat(analysis): seminorms and local convexity (#4827)
+buzzard,2020-12,PROFINITE SPACES,\varprojlim X_i,author,commit,feat(topology/category/Profinite) (#5147)
+buzzard,2020-12,TILTING,R^\flat,student: Kenny Lau,commit,feat(ring_theory/perfection): perfection and tilt (#5032)
+buzzard,2021-01,BERNOULLI NUMBERS,\frac{t}{e^t-1}=\sum_{n\ge 0} B_n\frac{t^n}{n!},author,commit,"chore(number_theory/bernoulli): refactor definition (#5534); header: Commelin, Buzzard (first defined 2018 by Holzl)"
+buzzard,2021-02,LIOUVILLE NUMBERS,\left|x-\frac{p}{q}\right|<\frac{1}{q^n},student: Jujian Zhang,commit,feat(data/real/irrational): define Liouville numbers (#6158)
+buzzard,2021-03,BERNOULLI POLYNOMIALS,B_n(x),coauthor,commit,"feat(number_theory/bernoulli) (#6309), with Ashvni Narayanan"
+buzzard,2021-03,NONARCHIMEDEAN RINGS,"|x+y| \le \max(|x|,|y|)",header,file,"topology/algebra/nonarchimedean/basic.lean, header: Buzzard, Commelin, Iyengar, Massot"
+buzzard,2021-04,FINITE SUMS,\sum_{i} f(i),author,commit,feat(data/finsum) (#6355) - sums/products with no finiteness hypotheses
+buzzard,2021-04,PROJECTIVE MODULES,P \oplus Q \cong R^n,author,commit,feat(algebra/module/projective) (#6813)
+buzzard,2021-04,SHEAVES,\mathcal{F}(U) \to \prod_i \mathcal{F}(U_i),coauthor,commit,"feat(category_theory/sites): Sheaves of structures (#5927); header: Buzzard, Mehta"
+buzzard,2021-08,NILPOTENT GROUPS,"G \supseteq [G,G] \supseteq \cdots \supseteq 1",author,commit,feat(group_theory/nilpotent) (#8538)
+buzzard,2021-08,ELLIPTIC CURVES,y^2 = x^3+ax+b,author,commit,feat(algebraic_geometry/EllipticCurve): add working definition (#8558); mathlib uses the long Weierstrass form
+buzzard,2021-08,RADON-NIKODYM THEOREM,"\nu(A)=\int_A f\,d\mu",student: Kexing Ying,commit,feat(measure_theory/decomposition/radon_nikodym); his Buzzard-supervised summer 2021 project
+buzzard,2021-08,IDEAL CLASS GROUP,\mathrm{Cl}(K),student: Ashvni Narayanan (PhD; co-author),commit,feat(ring_theory): define the ideal class group (#8626)
+buzzard,2021-09,NUMBER FIELDS,\mathbb{Q}(\alpha),student: Ashvni Narayanan (PhD; co-author with Baanen),file,number_theory/number_field.lean
+buzzard,2021-11,GRADED ALGEBRAS,A=\bigoplus_i A_i,header,file,"ring_theory/graded_algebra/basic.lean, header: Wieser, Buzzard, Zhang"
+buzzard,2021-11,CLASS NUMBER,h_K<\infty,student: Ashvni Narayanan (PhD; co-author with Baanen and others),file,number_theory/class_number/number_field.lean
+buzzard,2022-02,CUBIC DISCRIMINANT,\Delta=b^2c^2-4ac^3-4b^3d-27a^2d^2+18abcd,student: David Ang (PhD),commit,feat(algebra/cubic_discriminant)
+buzzard,2022-03,DERIVED FUNCTORS,R^nF,student: Jujian Zhang (PhD),commit,feat(category_theory/abelian): right derived functor (#12841)
+buzzard,2022-04,PROJ,"\mathrm{Proj}\,A",student: Jujian Zhang (PhD),commit,feat(algebraic_geometry/projective_spectrum): structure sheaf of Proj
+buzzard,2022-07,THE REALS ARE UNIQUE,\mathbb{R},coauthor,commit,feat(algebra/order/complete_field): conditionally complete linear ordered field
+buzzard,2022-07,BAER'S CRITERION,,student: Jujian Zhang (PhD),commit,feat(algebra/module): add injective module and Baer criterion (#12895)
+buzzard,2022-10,SELMER GROUPS,,student: David Ang (PhD),commit,feat(ring_theory/dedekind_domain/selmer_group)
+buzzard,2022-12,WEIERSTRASS CURVES,y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6,student: David Ang (PhD),commit,"algebraic_geometry/elliptic_curve/weierstrass.lean; header: Buzzard, Angdinata"
+buzzard,2023-01,PARTIAL FRACTIONS,\frac{f}{g_1g_2}=q+\frac{r_1}{g_1}+\frac{r_2}{g_2},coauthor,commit,"feat(data/polynomial): Partial Fraction Decomposition (#17709), with Sidharth Hariharan"
+buzzard,2023-02,ELLIPTIC CURVE GROUP LAW,P+Q,student: David Ang (PhD),commit,feat(algebraic_geometry/elliptic_curve/point): addition of K-rational points
+buzzard,2023-05,GROUP COHOMOLOGY,"H^n(G,M)",student: Amelia Livingston (PhD),file,representation_theory/group_cohomology/basic.lean
+buzzard,2023-06,HOMOTOPY GROUPS,\pi_n(X),coauthor,commit,feat(topology/homotopy/homotopy_group) (#15681)
+library,2017-07,FILTERS,,,decl,filter
+library,2017-07,TOPOLOGICAL SPACES,"(X,\tau)",,decl,topological_space
+library,2017-07,REAL NUMBERS,\mathbb{R},,decl,real
+library,2017-07,ZORN'S LEMMA,,,file,algebra/lattice/zorn.lean
+library,2017-08,METRIC SPACES,"d(x,z) \le d(x,y)+d(y,z)",,decl,metric_space
+library,2017-08,SIGMA-ALGEBRAS,\sigma,,decl,measurable_space
+library,2017-08,MODULES,r(x+y)=rx+ry,,decl,module
+library,2017-09,INFINITE SUMS,\sum_{n=0}^{\infty} a_n,,decl,has_sum
+library,2017-09,LEBESGUE MEASURE,"\lambda([a,b])=b-a",,file,topology/lebesgue_measure.lean
+library,2017-09,PRIME NUMBERS,"2,3,5,7,11,\ldots",,file,data/nat/prime.lean
+library,2017-11,CARDINALS,\aleph_0,,file,data/cardinal.lean
+library,2017-12,ORDINALS,\omega,,file,data/ordinal.lean
+library,2017-12,PELL'S EQUATION,x^2-dy^2=1,,file,theories/number_theory/pell.lean
+library,2018-04,EUCLIDEAN DOMAINS,a=bq+r,,decl,euclidean_domain
+library,2018-05,TURING MACHINES,,,file,data/computability/turing_machine.lean
+library,2018-05,HALTING PROBLEM,,,fuzzy,halting_problem
+library,2018-08,CATEGORIES,f:X \to Y,,file,category_theory/category.lean
+library,2018-08,P-ADIC NUMBERS,\mathbb{Q}_p,,decl,padic
+library,2018-09,HENSEL'S LEMMA,,,decl,hensels_lemma
+library,2018-10,LEBESGUE INTEGRAL,"\int f\,d\mu",,fuzzy,lintegral
+library,2018-11,IDEALS,I \subseteq R,,decl,ideal
+library,2019-01,ADJUNCTIONS,F \dashv G,,fuzzy,adjunction
+library,2019-02,DERIVATIVES,f(x+h)=f(x)+f'(x)h+o(h),,decl,has_fderiv_at
+library,2019-03,BAIRE CATEGORY THEOREM,,,decl,dense_Inter_of_open
+library,2019-04,PI,\pi,,file,data/real/pi.lean
+library,2019-04,OPEN MAPPING THEOREM,,,file,analysis/normed_space/banach.lean
+library,2019-07,BOCHNER INTEGRAL,"\int f\,d\mu",,file,measure_theory/bochner_integration.lean
+library,2019-07,POWER SERIES,\sum_{n\ge 0} a_nx^n,,decl,power_series
+library,2019-08,INNER PRODUCT SPACES,"|\langle x,y\rangle| \le \|x\|\,\|y\|",,decl,inner_product_space
+library,2019-10,SMOOTH MANIFOLDS,,,decl,smooth_manifold_with_corners
+library,2019-11,LIE ALGEBRAS,"[x,y]=-[y,x]",,decl,lie_algebra
+library,2019-12,MEAN VALUE THEOREM,f'(c)=\frac{f(b)-f(a)}{b-a},,decl,exists_ratio_deriv_eq_ratio_slope
+library,2020-02,PRIME SPECTRUM,"\mathrm{Spec}\,R",,decl,prime_spectrum
+library,2020-03,HAHN-BANACH THEOREM,,,file,analysis/normed_space/hahn_banach.lean
+library,2020-03,ANALYTIC FUNCTIONS,f(z)=\sum_n a_n(z-z_0)^n,,decl,analytic_at
+library,2020-04,INVERSE FUNCTION THEOREM,f^{-1},,fuzzy,has_strict_fderiv_at.to_local_inverse
+library,2020-04,QUADRATIC FORMS,Q(ax)=a^2Q(x),,decl,quadratic_form
+library,2020-05,ABELIAN CATEGORIES,,,file,category_theory/abelian/basic.lean
+library,2020-05,AFFINE SPACES,,,decl,add_torsor
+library,2020-05,IMPLICIT FUNCTION THEOREM,"f(x,y)=0",,file,analysis/calculus/implicit.lean
+library,2020-07,LIE GROUPS,,,decl,lie_group
+library,2020-08,HAAR MEASURE,\mu(gA)=\mu(A),,file,measure_theory/haar_measure.lean
+library,2020-08,GRAPHS,"G=(V,E)",,decl,simple_graph
+library,2020-08,FUNDAMENTAL THEOREM OF CALCULUS,"\int_a^b f'(x)\,dx=f(b)-f(a)",,file,measure_theory/interval_integral.lean (part 1; part 2 is 2021-01)
+library,2020-08,EIGENVALUES,Av=\lambda v,,fuzzy,module.End.has_eigenvalue
+library,2020-09,DEDEKIND DOMAINS,I=\mathfrak{p}_1^{e_1}\cdots\mathfrak{p}_k^{e_k},,decl,is_dedekind_domain
+library,2020-09,UNIQUE FACTORIZATION,n=p_1^{e_1}\cdots p_k^{e_k},,decl,unique_factorization_monoid
+library,2020-10,FERMAT'S LAST THEOREM N=4,x^4+y^4 \ne z^4,,file,number_theory/fermat4.lean
+library,2020-10,WITT VECTORS,W(R),,decl,witt_vector
+library,2020-10,FUBINI'S THEOREM,"\iint f\,dx\,dy=\int\!\left(\int f\,dx\right)dy",,fuzzy,measure_theory.integral_prod
+library,2020-10,CLIFFORD ALGEBRAS,v^2=Q(v),,decl,clifford_algebra
+library,2020-11,GALOIS THEORY,\mathrm{Gal}(L/K),,file,field_theory/galois.lean
+library,2021-01,ABEL-RUFFINI THEOREM,x^5-4x+2=0,,fuzzy,solvable_by_rad.is_solvable
+library,2021-01,LP SPACES,L^p,,fuzzy,measure_theory.Lp
+library,2021-01,NULLSTELLENSATZ,I(V(J))=\sqrt{J},,fuzzy,mv_polynomial.vanishing_ideal_zero_locus_eq_radical
+library,2021-01,INDEPENDENCE,P(A \cap B)=P(A)P(B),,fuzzy,probability_theory.Indep
+library,2021-02,HALL'S MARRIAGE THEOREM,,,file,combinatorics/hall.lean
+library,2021-03,SIMPLICIAL SETS,\Delta^n,,file,algebraic_topology/simplicial_set.lean
+library,2021-03,HAUSDORFF DIMENSION,\dim_H,,decl,dimH
+library,2021-04,URYSOHN'S LEMMA,,,decl,exists_continuous_zero_one_of_closed
+library,2021-05,STONE-WEIERSTRASS THEOREM,,,file,topology/continuous_function/stone_weierstrass.lean
+library,2021-06,MODEL THEORY,M \models \varphi,,file,model_theory/basic.lean
+library,2021-06,FOURIER SERIES,f(x)=\sum_n c_ne^{inx},,file,analysis/fourier.lean
+library,2021-09,CAYLEY-HAMILTON THEOREM,p_A(A)=0,,decl,matrix.aeval_self_charpoly (an earlier proof may exist under another name)
+library,2021-09,CONDITIONAL EXPECTATION,E[X \mid \mathcal{F}],,fuzzy,measure_theory.condexp
+library,2021-10,JORDAN-HOLDER THEOREM,,,file,order/jordan_holder.lean
+library,2021-10,FUNDAMENTAL GROUPOID,\pi_1(X),,file,topology/homotopy/fundamental_groupoid.lean
+library,2021-10,DIVERGENCE THEOREM,"\int_V \nabla\cdot F\,dV=\oint_{\partial V} F\cdot n\,dS",,fuzzy,measure_theory.integral_divergence_of_has_fderiv_within_at_off_countable
+library,2021-12,MARTINGALES,E[X_{n+1} \mid \mathcal{F}_n]=X_n,,file,probability_theory/martingale.lean
+library,2021-12,CYCLOTOMIC FIELDS,\mathbb{Q}(\zeta_n),,file,number_theory/cyclotomic/basic.lean
+library,2021-12,BANACH-STEINHAUS THEOREM,,,decl,banach_steinhaus
+library,2022-01,CAUCHY INTEGRAL FORMULA,"f(a)=\frac{1}{2\pi i}\oint\frac{f(z)}{z-a}\,dz",,file,analysis/complex/cauchy_integral.lean
+library,2022-02,LIOUVILLE'S THEOREM,,,fuzzy,differentiable.apply_eq_apply_of_bounded
+library,2022-03,COMPACTNESS THEOREM,,,fuzzy,first_order.language.Theory.is_satisfiable_iff_is_finitely_satisfiable
+library,2022-03,CHANGE OF VARIABLES,"\int_{f(S)} g=\int_S |\det f'|\,(g \circ f)",,fuzzy,measure_theory.integral_image_eq_integral_abs_det_fderiv_smul
+library,2022-04,GAMMA FUNCTION,"\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx",,file,analysis/special_functions/gamma.lean
+library,2022-04,REPRESENTATIONS,\rho:G \to GL(V),,decl,representation
+library,2022-05,LAW OF LARGE NUMBERS,\frac{1}{n}\sum_{i=1}^n X_i \to E[X],,file,probability/strong_law.lean
+library,2022-05,CONVOLUTION,"(f*g)(x)=\int f(t)g(x-t)\,dt",,decl,convolution
+library,2022-07,BERTRAND'S POSTULATE,n<p \le 2n,,file,number_theory/bertrand.lean
+library,2022-09,STIRLING'S FORMULA,n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n,,file,analysis/special_functions/stirling.lean
+library,2022-09,TAYLOR'S THEOREM,f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+R_n,,file,analysis/calculus/taylor.lean
+library,2022-12,MODULAR FORMS,f\!\left(\frac{az+b}{cz+d}\right)=(cz+d)^kf(z),,decl,modular_form
+library,2023-02,ADELES,\mathbb{A}_K,,file,ring_theory/dedekind_domain/finite_adele_ring.lean (finite adeles)
+library,2023-05,SZEMEREDI REGULARITY LEMMA,,,decl,szemeredi_regularity
+library,2023-05,RIEMANN ZETA FUNCTION,\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},,decl,riemann_zeta

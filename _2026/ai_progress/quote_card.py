@@ -35,8 +35,8 @@ from manimlib import *
 GRAPHICS = Path(os.environ.get(
     "AI_PROGRESS_GRAPHICS",
     "/Users/stephen/Library/CloudStorage/Dropbox-Stephencwelch/welch_labs/progress_in_ai/graphics"))
-ICONS = GRAPHICS / "charecter_icons"
 HERE = Path(__file__).resolve().parent
+ICONS = HERE / "charecters"         # prepared cut-out icons for everyone in the story
 CACHE = HERE / "_quote_card_cache"
 
 FRESH_TAN = "#f4ebd9"       # highlighted text, name
@@ -72,7 +72,8 @@ def P(x, y):
 
 
 _text_cache = {}
-_FONT_FILES = {"MEDIUM": "OpenSans-Medium.ttf", "SEMIBOLD": "OpenSans-SemiBold.ttf"}
+_FONT_FILES = {"MEDIUM": "OpenSans-Medium.ttf", "SEMIBOLD": "OpenSans-SemiBold.ttf", "BOLD": "OpenSans-SemiBold.ttf",
+               "ULTRABOLD": "OpenSans-ExtraBold.ttf"}
 _h_metrics = {}
 
 
@@ -145,7 +146,7 @@ def canvas_scale(path):
 
 def circle_avatar(path, d_px):
     """ImageMobject d_px across. An image that's already cut out (transparent corners, like the icons prepared in
-    charecter_icons/) is used as it is; anything else is cropped to a circle (cached next to this file)."""
+    charecters/) is used as it is; anything else is cropped to a circle (cached next to this file)."""
     path = Path(path)
     out = CACHE / f"{path.stem}_circle.png"
     prepared = False
@@ -389,9 +390,10 @@ class QuoteCard(Group):
                 c.set_value(c.final * alpha)
         return UpdateFromAlphaFunc(self.counters, update, run_time=run_time, rate_func=ease_out)
 
-    def intro(self, run_time=2.6):
+    def intro(self, run_time=2.6, who=True):
         """Avatar and name, then the quote line by line, then the footer while the counts tick up. All the beats
-        stretch with run_time (they're written for 2.6 s)."""
+        stretch with run_time (they're written for 2.6 s). who=False leaves the avatar, name and role alone, for
+        when they're already on screen."""
         T, up = run_time, 10 * PX * UP
         k = T / 2.6
 
@@ -401,10 +403,11 @@ class QuoteCard(Group):
         for c in self.counters:
             c.set_value(0)
         anims = []
-        if self.avatar is not None:
+        if who and self.avatar is not None:
             self.avatar.scale(0.92).set_opacity(0)
             anims.append(beat(self.avatar.animate.scale(1 / 0.92).set_opacity(1), 0, 0.7))
-        anims += [beat(FadeIn(self.name, shift=up), 0.15, 0.8), beat(FadeIn(self.role, shift=up), 0.3, 0.95)]
+        if who:
+            anims += [beat(FadeIn(self.name, shift=up), 0.15, 0.8), beat(FadeIn(self.role, shift=up), 0.3, 0.95)]
         n = len(self.lines)
         for i, line in enumerate(self.lines):
             t0 = 0.3 + 1.7 * i / max(n - 1, 1)        # last line lands at 2.6, with the counts
@@ -414,13 +417,16 @@ class QuoteCard(Group):
             anims += [beat(FadeIn(self.counters), 1.3, 1.7), beat(self.count_up(), 1.3, 2.6, rate_func=ease_out)]
         return AnimationGroup(*anims, run_time=T)
 
+    def rest(self):
+        """Everything but the avatar, name and role."""
+        return Group(self.marks, self.lines, self.icons, self.counters, self.source)
+
     def outro(self, run_time=0.8):
         return FadeOut(self, run_time=run_time)
 
 
 # ----------------------------------------------------------------------------- the quotes
-ALPOGE = dict(name="Levent Alpöge", role="Mathematician at Anthropic",
-              avatar=ICONS / "Levent_Alpöge_2024_MFO_(4x5_cropped) copy 3.png")
+ALPOGE = dict(name="Levent Alpöge", role="Mathematician at Anthropic", avatar=ICONS / "alpoge.png")
 
 QUOTE_01 = dict(
     text="""Big, big, big, big props for quasiriemann and no Siegel zeroes (with many other beauties in there), I’m kicking myself for talking all over about it being within reach but not actually having pushed.
