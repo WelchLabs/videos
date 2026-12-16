@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>MiMo-V2.6 RL replay</title>
+<base href="__BASE__">
+<link rel="stylesheet" href="site/style.css">
+<style>
+/* Everything above is Xiaomi's stylesheet. Here: only what puts the panels into one 16:9 frame. */
+html, body { overflow: hidden; height: 100%; }
+#frame { width: calc(1920px / var(--zoom)); height: calc(1080px / var(--zoom)); transform: scale(var(--zoom)); transform-origin: 0 0;
+         display: flex; flex-direction: column; }
+#frame .wrap { max-width: none; width: 100%; padding: 0 18px; }
+#frame .nav { position: relative; flex: none; }
+#page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-top: 12px !important; padding-bottom: 14px !important; }
+#page > * { margin: 0; }
+.status { margin: 0; flex: none; }
+.status-line { padding: 10px 16px; }
+.kv > div { padding: 7px 16px 8px; }
+.charts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: none; }
+.charts .chart-body { height: 178px; }
+.charts .card-head { height: 40px; flex: none; }
+.charts .bench .card-title { flex: 0 0 205px; }       /* same wrapping before and after the values come in */
+.charts .bench .val .dim { margin-right: 6px; }
+.bottom { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bottom .card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding-bottom: 0; margin: 0; }
+.bottom .card-head { flex: none; }
+.list { flex: 1; min-height: 0; overflow: hidden; max-height: none; -webkit-mask-image: linear-gradient(#000 calc(100% - 26px), transparent); }
+.slot { overflow: hidden; }                          /* a row that is sliding in */
+.slot > * { border-top: 1px solid var(--border) !important; }
+.slot.newest > * { border-top-color: transparent !important; }
+.feed-list .tl-text .swatch { margin-right: 8px; }
+.notice { padding: 6px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="frame">
+  <header class="nav"><div class="wrap nav-inner">
+    <nav class="tabs"><a class="active">overview</a><a>metrics</a><a>about</a></nav>
+    <div class="nav-right"><div class="nav-status">
+      <div class="nav-cell nav-cost"><span class="k">total cost</span><span class="v" id="total"></span></div>
+      <div class="nav-cell"><span class="k">UTC</span><span class="v" id="utc"></span></div>
+    </div></div>
+  </div></header>
+  <main class="wrap" id="page">
+    <div class="status" data-run="pro"></div>
+    <div class="status" data-run="flash"></div>
+    <div class="charts" id="charts"></div>
+    <div class="bottom">
+      <article class="card feed"><div class="card-head"><div class="card-title">feed <span class="muted">UTC</span></div></div><div class="feed-list list" id="feed"></div></article>
+      <article class="card notices"><div class="card-head"><div class="card-title">notices <span class="muted">UTC</span></div></div><div class="list" id="notices"></div></article>
+    </div>
+  </main>
+</div>
+
+<script>
+const DATA = __DATA__;
+const CFG = __CFG__;
+// the frame is scaled up by CFG.zoom; tell the charts, so their canvases are drawn at the final resolution
+const realRatio = window.devicePixelRatio;
+Object.defineProperty(window, "devicePixelRatio", { get: () => realRatio * CFG.zoom });
+document.documentElement.style.setProperty("--zoom", CFG.zoom);
+document.documentElement.dataset.theme = CFG.theme;
+</script>
+<script src="site/format.js"></script>
+<script src="site/charts.js"></script>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const el = (cls, html) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; return e; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const stamp = (t) => new Date(t * 1000).toISOString().slice(0, 16).replace("T", " ");
+const clamp = (x) => Math.max(0, Math.min(1, x));
+const ease = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const RUNS = ["pro", "flash"];
+const PAL = Charts.palette();
+const COLOR = { pro: PAL[1], flash: PAL[0] };           // color_index in their runs.json
+const START = Math.min(...RUNS.map((r) => DATA.runs[r].start)), END = Math.max(...RUNS.map((r) => DATA.runs[r].end));
+const PER_SEC = (END - START) / CFG.replay;              // seconds of the run per second of video
+const since = (t, when, sec) => (t - when) / PER_SEC / sec;      // 0 -> 1 over `sec` seconds of video after `when`
+
+// ------------------------------------------------------------------ charts
+/* Their line chart, with the axes of the finished plot from the start. */
+class Line extends Charts.Line {
+  setFull(series) {
+    this.setData({ series });
+    this.full = this.prepared;
+  }
+  _layout(ctx, w, h) {
+    const now = this.prepared;
+    this.prepared = this.full || now;
+    const L = super._layout(ctx, w, h);
+    this.prepared = now;
+    return L;
+  }
+}
+
+/* points: [{step, t, v, dropped}] -> the series at time t. The newest segment slides out to its point. */
+function seriesAt(run, points, t) {
+  const steps = [], values = [];
+  for (const p of points) {
+    if (t < p.t || t >= p.dropped) continue;
+    const f = ease(since(t, p.t, CFG.draw)), n = steps.length;
+    if (n && f < 1) { steps.push(steps[n - 1] + f * (p.step - steps[n - 1])); values.push(values[n - 1] + f * (p.v - values[n - 1])); }
+    else { steps.push(p.step); values.push(p.v); }
+  }
+  if (!steps.length) { steps.push(1); values.push(null); }
+  return { key: run, label: DATA.runs[run].label, color: COLOR[run], steps, walls: steps, runStart: 0, values };
+}
+const lastPoints = (points, t) => points.filter((p) => t >= p.t && t < p.dropped).slice(-2).reverse();
+
+const charts = [];
+function lineCard(title, points, format, bench) {
+  const card = el(`card chart-card${bench ? " bench" : ""}`, `<div class="card-head">${title}<div class="val"></div></div><div class="chart-body"></div>`);
+  $("charts").appendChild(card);
+  const chart = new Line(card.querySelector(".chart-body"), { format, compact: true, legend: false, points: !!bench });
+  chart.setFull(RUNS.map((r) => seriesAt(r, points[r].map((p) => ({ ...p, dropped: 1e15 })), 1e14)));
+  const val = card.querySelector(".val");
+  charts.push((t) => {
+    chart.setData({ series: RUNS.map((r) => seriesAt(r, points[r], t)) });
+    val.innerHTML = RUNS.map((r) => {
+      const [a, b] = lastPoints(points[r], t);
+      const d = !bench && a && b ? Fmt.deltaHTML(Fmt.delta(a.v, b.v, format), null, "") : "";
+      return `<div><i class="swatch" style="background:${COLOR[r]}"></i>${bench ? `<span class="dim">${esc(DATA.runs[r].label)}</span> ` : ""}${a ? Fmt.text(a.v, format) : "—"}${d}</div>`;
+    }).join("");
+  });
+}
+function compositionCard(run) {
+  const R = DATA.runs[run], groups = Object.keys(R.composition);
+  const card = el("card chart-card", `<div class="card-head"><div class="card-title">batch composition <span class="muted" style="font-weight:400;margin-left:6px">${esc(R.label)}</span></div></div><div class="chart-body"></div>`);
+  $("charts").appendChild(card);
+  const chart = new Charts.Stacked(card.querySelector(".chart-body"), { mode: "count" });
+  charts.push((t) => {
+    const up = R.steps.map((_, i) => ease(since(t, R.walls[i], CFG.draw)));
+    const series = groups.map((g, k) => ({ key: g, label: g, color: PAL[k], values: R.composition[g].map((v, i) => v * up[i]) }));
+    // what is still to come, drawn invisibly, so the axis is that of the finished chart from the start
+    series.push({ key: "rest", label: "", color: "transparent", values: up.map((f, i) => (1 - f) * groups.reduce((s, g) => s + R.composition[g][i], 0)) });
+    chart.setData({ steps: R.steps, walls: R.steps, runStart: 0, series });
+    chart.legendEl.lastChild.remove();
+  });
+}
+// ------------------------------------------------------------------ run blocks (statusBlock / renderKV / tick in their app.js)
+function buildStatus(run) {
+  const R = DATA.runs[run], b = document.querySelector(`.status[data-run="${run}"]`);
+  b.innerHTML = `<div class="status-line">
+      <span class="status-name"><i class="swatch" style="background:${COLOR[run]}"></i><b class="mono">${esc(R.label)}</b><span class="muted state"></span></span>
+      <span class="big"></span>
+      <span class="clock-col"><span class="mono clock"></span><span class="started">started ${stamp(R.start)} UTC</span></span>
+      <span class="phase"><span class="phase-track"><span class="phase-fill"></span></span><span class="phase-text"></span></span>
+    </div><div class="kv">${"<div><div class='k'></div><div class='v'></div></div>".repeat(6)}</div>`;
+  const q = (s) => b.querySelector(s);
+  const ui = { state: q(".state"), step: q(".big"), clock: q(".clock"), track: q(".phase-track"), fill: q(".phase-fill"), text: q(".phase-text"), phase: q(".phase"),
+               k: [...b.querySelectorAll(".k")], v: [...b.querySelectorAll(".v")] };
+  const interp = (c, t) => { let i = 1; while (i < c.length - 1 && c[i][0] < t) i++; const [a, p] = [c[i - 1], c[i]]; return a[1] + (p[1] - a[1]) * clamp((t - a[0]) / Math.max(1, p[0] - a[0])); };
+  return (t) => {
+    const ended = t >= R.end, before = t < R.start;
+    const kept = R.done.filter((c) => t >= c.t && t < c.dropped), last = kept[kept.length - 1], first = kept[0];
+    const n = last ? last.step : 0;
+    ui.state.textContent = ended ? "stopped" : before ? "not started" : "in progress";
+    ui.step.textContent = `step ${n}`;
+    ui.clock.textContent = Fmt.clock(Math.max(0, Math.min(t, R.end) - R.start));
+    ui.track.style.visibility = ended || before ? "hidden" : "";
+    ui.phase.style.gridTemplateColumns = ended ? "0 1fr" : "";
+    if (ended) ui.text.textContent = `stopped ${new Date(R.end * 1000).toISOString().slice(0, 10)}`;
+    else if (before) ui.text.textContent = "";
+    else {
+      const a = R.attempts.filter((x) => x.t0 <= t).pop() || R.attempts[0];
+      const relaunch = R.relaunches.filter((r) => r <= t).pop();
+      const quiet = relaunch != null && t < Math.max(relaunch, a.t0 > relaunch ? a.t0 : relaunch) + CFG.quiet;
+      if (quiet) {
+        ui.fill.classList.add("indeterminate");
+        ui.fill.style.width = "";
+        ui.text.innerHTML = `<b>restarting</b> · trainer relaunched ${Fmt.duration(t - relaunch)} ago`;
+      } else {
+        const acc = Math.round(interp(a.curve, t)), from = last ? Math.max(last.t, relaunch || 0) : Math.max(R.start, relaunch || 0);
+        ui.fill.classList.remove("indeterminate");
+        ui.fill.style.width = `${100 * Math.min(1, acc / 1568)}%`;
+        ui.text.innerHTML = `step ${a.step}: <b>${acc >= 1568 ? "training" : "rollout"}</b> · ${Fmt.int(acc)}/1,568 accepted · ${Fmt.duration(t - from)} in`;
+      }
+    }
+    const d = last && first && n > 1 ? Fmt.delta(last.rate, first.rate, "ratio") : null;
+    const cells = [
+      [`dynsam/avg@n${n > 1 ? " · Δ vs step 1" : ""}`, last ? `${Fmt.text(last.rate, "ratio")}${d ? ` <span class="delta">${d.dir === "up" ? "▲" : d.dir === "down" ? "▼" : ""}${d.text}</span>` : ""}` : "—"],
+      ["cost so far", `$${Math.floor(cost(run, t)).toLocaleString("en-US")}`],
+      [`tokens · step ${n || "—"}`, last ? Fmt.compact(last.tokens, 3) : "—"],
+      ["tokens · total", last ? Fmt.compact(kept.reduce((s, c) => s + c.tokens, 0), 3) : "—"],
+      ["samples trained", last ? Fmt.compact(kept.length * 25088, 3) : "—"],
+      ["train batch size × n", `1,568 × 16<span class="u">seqs</span>`],
+    ];
+    cells.forEach(([k, v], i) => { if (ui.k[i].textContent !== k) ui.k[i].textContent = k; if (ui.v[i]._html !== v) ui.v[i].innerHTML = ui.v[i]._html = v; });
+  };
+}
+const cost = (run, t) => DATA.runs[run].cost_per_s * Math.max(0, Math.min(t, DATA.runs[run].end) - DATA.runs[run].start);
+
+// ------------------------------------------------------------------ feed + notices: newest on top, rows slide in
+function buildList(host, items) {
+  const rows = items.slice().sort((a, b) => b.t - a.t).map((it) => {
+    const slot = el("slot", it.html);
+    host.appendChild(slot);
+    return { t: it.t, slot, h: 0 };
+  });
+  return {
+    measure() { for (const r of rows) { r.slot.style.height = ""; r.h = r.slot.offsetHeight; } },
+    show(t) {
+      let newest = true;
+      for (const r of rows) {
+        const f = ease(since(t, r.t, CFG.slide));
+        r.slot.style.display = f > 0 ? "" : "none";
+        r.slot.style.height = `${f * r.h}px`;
+        r.slot.style.opacity = f;
+        r.slot.classList.toggle("newest", f > 0 && newest);
+        if (f > 0) newest = false;
+      }
+    },
+  };
+}
+function feedItems() {
+  const out = [];
+  for (const run of RUNS) {
+    const sw = `<i class="swatch" style="background:${COLOR[run]}"></i>`;
+    const row = (t, kind, text, meta) => out.push({ t, html: `<div class="tl-item ${kind}"><span class="tl-time">${stamp(t)}</span><span class="tl-text">${sw}${text}</span><span class="tl-meta">${meta || ""}</span></div>` });
+    for (const e of DATA.runs[run].events) {
+      if (e.kind === "step") {
+        const d = e.delta != null ? `<span class="delta">${e.delta > 0 ? "▲" : e.delta < 0 ? "▼" : ""}${Math.abs(e.delta).toFixed(3)}</span>` : "";
+        row(e.t, "step", `<b>step ${e.step} done${e.redo ? " again" : ""}</b> · dynsam/avg@n ${Fmt.text(e.value, "ratio")} ${d}`, `${Fmt.compact(e.tokens, 3)} tok`);
+      } else row(e.t, "restart", e.kind === "end" ? "run stopped" : "trainer restarted");
+    }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ put together
+const status = RUNS.map(buildStatus);
+lineCard(`<div class="card-title">DeepSWE v1.1 <span class="muted">mini-swe-agent, avg@3</span></div>`,
+         Object.fromEntries(RUNS.map((r) => [r, DATA.runs[r].deepswe])), "num2", true);
+lineCard(`<div class="tag"><span class="dim">dynsam/</span>avg@n</div>`,
+         Object.fromEntries(RUNS.map((r) => [r, DATA.runs[r].done.map((c) => ({ step: c.step, t: c.t, v: c.rate, dropped: c.dropped }))])), "ratio");
+compositionCard(CFG.batch);
+const feed = buildList($("feed"), feedItems());
+const notices = buildList($("notices"), DATA.notices.map((n) => ({ t: n.t, html: `<div class="notice"><span class="tl-time">${stamp(n.t)}</span><span class="notice-text">${esc(n.text)}</span></div>` })));
+
+function show(t) {                                       // t: unix seconds. It may run a little past END so the last rows finish
+  const now = Math.min(t, END);
+  $("utc").textContent = stamp(now);
+  $("total").textContent = `$${Math.floor(RUNS.reduce((s, r) => s + cost(r, t), 0)).toLocaleString("en-US")}`;
+  status.forEach((f) => f(t));
+  charts.forEach((f) => f(t));
+  feed.show(t);
+  notices.show(t);
+}
+const DURATION = CFG.hold + CFG.replay + CFG.end_hold;
+function seek(sec) { show(START + (sec - CFG.hold > 0 ? sec - CFG.hold : 0) * PER_SEC); }
+const ready = document.fonts.ready.then(() => Promise.all([document.fonts.load("600 13px Inter"), document.fonts.load("13px Inter")])).then(() => {
+  feed.measure(); notices.measure(); seek(0);
+  return { duration: DURATION };
+});
+if (location.hash !== "#render") ready.then(() => {      // opened by hand: just play
+  const t0 = performance.now();
+  (function go() { seek(Math.min(DURATION, (performance.now() - t0) / 1000)); requestAnimationFrame(go); })();
+});
+</script>
+</body>
+</html>

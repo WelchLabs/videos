@@ -1,0 +1,9 @@
+block,start,end,seconds,tokens,label
+20,00:00:00:00,00:00:00:10,0.33,41,Tool call · bash
+21,00:00:00:14,00:00:01:09,0.84,61,Tool call · bash
+22,00:00:01:22,00:00:01:24,0.06,29,Tool result · bash
+23,00:00:01:28,00:00:02:01,0.09,50,Tool result · bash
+24,00:00:02:11,00:00:02:19,0.26,12,Model call 5 · thinking
+25,00:00:02:23,00:00:03:09,0.53,36,Tool call · bash
+26,00:00:03:22,00:00:06:15,2.75,1183,Tool result · bash
+27,00:00:06:25,00:00:08:00,1.16,611,Model call 6 · thinking

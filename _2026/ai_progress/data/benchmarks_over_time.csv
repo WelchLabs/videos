@@ -1,0 +1,254 @@
+benchmark,model,organization,date,score,frontier,source_url
+SQuAD 1.1,Logistic regression (baseline),Stanford,2016-06-16,51,True,https://arxiv.org/abs/1606.05250
+SQuAD 1.1,Match-LSTM with Ans-Ptr (Boundary),Singapore Management Univ.,2016-08-27,70.7,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,Match-LSTM (ensemble),Singapore Management Univ.,2016-10-26,77,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,BiDAF (single),Allen AI / UW,2016-11-28,77.3,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,BiDAF (ensemble),Allen AI / UW,2017-02-22,81.5,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,r-net (single),Microsoft Research Asia,2017-10-13,84.3,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,BiDAF + Self Attention + ELMo (ensemble),Allen AI,2017-11-17,87.4,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,r-net (ensemble),Microsoft Research Asia,2017-12-17,88.1,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,r-net+ (ensemble),Microsoft Research Asia,2018-01-03,88.5,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,SLQA+ (ensemble),Alibaba iDST,2018-01-05,88.6,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,QANet (ensemble),Google Brain / CMU,2018-03-06,89,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,"QANet (ensemble, Mar 19)",Google Brain / CMU,2018-03-19,89.7,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,"r-net (ensemble, Jul 2018)",Microsoft Research Asia,2018-07-08,90.1,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,"QANet (ensemble, Jul 2018)",Google Brain / CMU,2018-07-11,90.5,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,nlnet (ensemble),Microsoft Research Asia,2018-09-09,91.2,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,"nlnet (ensemble, Sep 26)",Microsoft Research Asia,2018-09-26,91.7,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,BERT (single),Google AI Language,2018-10-05,91.8,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,BERT (ensemble),Google AI Language,2018-10-05,93.2,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,XLNet (single),Google Brain / CMU,2019-05-21,95.1,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,SpanBERT (single),FAIR / UW,2019-07-21,94.6,False,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,LUKE (single),Studio Ousia / NAIST / RIKEN,2020-04-10,95.4,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 1.1,ANNA (single),LG AI Research,2021-07-24,95.7,True,https://rajpurkar.github.io/SQuAD-explorer/
+GLUE,BiLSTM+ELMo+Attn (multi-task baseline),NYU,2018-04-20,70,True,https://arxiv.org/abs/1804.07461
+GLUE,BERT-large,Google,2018-10-11,80.5,True,https://arxiv.org/abs/1905.10425
+GLUE,MT-DNN (ensemble update),Microsoft,2019-06-06,87.6,True,https://learn.microsoft.com/de-de/archive/blogs/stevengu/microsoft-achieves-human-performance-estimate-on-glue-benchmark
+GLUE,XLNet (ensemble),CMU / Google,2019-06-19,88.4,True,https://arxiv.org/abs/1905.00537
+GLUE,RoBERTa (ensemble),Facebook AI,2019-07-26,88.5,True,https://arxiv.org/abs/1909.11942
+GLUE,ALBERT (ensemble),Google,2019-09-26,89.4,True,https://arxiv.org/abs/1909.11942
+GLUE,T5-11B,Google,2019-10-23,90.3,True,https://arxiv.org/abs/2112.01342
+GLUE,ELECTRA-Large,Google / Stanford,2020-03-23,89.4,False,https://analyticsindiamag.com/nlp-models-bert-state-of-the-art-glue-baseline-language/
+GLUE,DeBERTa (ensemble),Microsoft,2021-01-06,90.8,True,https://www.microsoft.com/en-us/research/blog/microsoft-deberta-surpasses-human-performance-on-the-superglue-benchmark/
+GLUE,Vega v1,JD Explore Academy,2023-02-18,91.3,True,https://arxiv.org/abs/2302.09268
+SQuAD 2.0,DocQA + ELMo (baseline),SQuAD authors,2018-06-11,66.3,True,https://arxiv.org/abs/1806.03822
+SQuAD 2.0,BERT (single),Google AI Language,2018-11-08,83.1,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,BERT + Synthetic Self-Training (ensemble),Google AI Language,2019-01-10,87,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,BERT + N-Gram Masking + SST (ensemble),Google AI Language,2019-03-05,89.1,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,BERT + DAE + AoA (ensemble),Joint Lab HIT / iFLYTEK,2019-03-20,89.5,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,XLNet (single),Google Brain / CMU,2019-05-21,89.1,False,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,RoBERTa (single),Facebook AI,2019-07-20,89.8,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,XLNet + DAAF + Verifier (ensemble),PINGAN Omni-Sinitic,2019-07-22,90.9,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,ALBERT (single),Google Research / TTIC,2019-09-16,90.9,False,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,ALBERT (ensemble),Google Research / TTIC,2019-09-18,92.2,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,ALBERT + DAAF + Verifier (ensemble),PINGAN Omni-Sinitic,2019-11-06,92.4,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,Retro-Reader on ALBERT (ensemble),Shanghai Jiao Tong Univ.,2020-01-10,92.6,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,ELECTRA (single),Google Brain / Stanford,2020-03-06,91.4,False,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,"ALBERT + DAAF + Verifier (ensemble, Mar 2020)",PINGAN Omni-Sinitic,2020-03-12,92.8,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,Retro-Reader (ensemble),Shanghai Jiao Tong Univ.,2020-04-05,93,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,SA-Net on Albert (ensemble),QIANXIN,2020-04-06,93,False,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,FPNet (ensemble),Ant Service Intelligence,2021-02-21,93.2,True,https://rajpurkar.github.io/SQuAD-explorer/
+SQuAD 2.0,IE-Net (ensemble),RICOH SRCB DML,2021-06-04,93.2,False,https://rajpurkar.github.io/SQuAD-explorer/
+SuperGLUE,BERT (baseline),SuperGLUE authors,2019-05-02,69,True,https://arxiv.org/abs/1905.00537
+SuperGLUE,BERT++ (baseline),SuperGLUE authors,2019-05-02,71.5,True,https://arxiv.org/abs/1905.00537
+SuperGLUE,RoBERTa,Facebook AI,2019-07-26,84.6,True,https://www.codesota.com/benchmark/glue
+SuperGLUE,T5-11B,Google,2019-10-23,89.3,True,https://arxiv.org/abs/2112.01342
+SuperGLUE,DeBERTa-1.5B (single model),Microsoft,2020-12-29,89.9,True,https://arxiv.org/abs/2006.03654
+SuperGLUE,T5 + Meena,Google,2021-01-05,90.2,True,https://www.infoq.com/news/2021/01/google-microsoft-superhuman/
+SuperGLUE,DeBERTa (ensemble),Microsoft,2021-01-06,90.3,True,https://arxiv.org/abs/2006.03654
+SuperGLUE,ERNIE 3.0,Baidu,2021-07-05,90.6,True,https://www.codesota.com/benchmark/glue
+SuperGLUE,ST-MoE-32B,Google,2022-02-17,91.2,True,https://arxiv.org/abs/2212.01853
+SuperGLUE,Vega v2,JD Explore Academy,2022-10-08,91.3,True,https://arxiv.org/abs/2212.01853
+MMLU,UnifiedQA,Allen AI,2020-05-02,48.9,True,https://arxiv.org/abs/2009.03300
+MMLU,"GPT-3 (175B, few-shot)",OpenAI,2020-05-28,43.9,False,https://arxiv.org/abs/2009.03300
+MMLU,Gopher,DeepMind,2021-12-08,60,True,https://arxiv.org/abs/2203.15556
+MMLU,Chinchilla,DeepMind,2022-03-29,67.6,True,https://arxiv.org/abs/2203.15556
+MMLU,PaLM 540B,Google,2022-04-04,69.3,True,https://arxiv.org/abs/2210.11416
+MMLU,Flan-PaLM 540B (5-shot),Google,2022-10-20,72.2,True,https://arxiv.org/abs/2210.11416
+MMLU,Flan-PaLM 540B (CoT + self-consistency),Google,2022-10-20,75.2,True,https://arxiv.org/abs/2210.11416
+MMLU,GPT-4,OpenAI,2023-03-14,86.4,True,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,PaLM 2 (Unicorn),Google,2023-05-10,81.2,False,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,Claude 2.1,Anthropic,2023-11-21,78.5,False,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,Gemini Ultra (5-shot),Google,2023-12-06,83.7,False,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,Gemini Ultra (CoT + uncertainty routing),Google,2023-12-06,90.04,True,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,Claude 3 Opus,Anthropic,2024-03-04,86.8,False,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,GPT-4 Turbo,OpenAI,2024-04-09,86.5,False,https://arxiv.org/abs/2406.01574
+MMLU,Llama 3 70B,Meta,2024-04-18,79.5,False,https://crfm.stanford.edu/2024/05/01/helm-mmlu.html
+MMLU,GPT-4o,OpenAI,2024-05-13,88.7,False,https://github.com/openai/simple-evals
+MMLU,Claude 3.5 Sonnet,Anthropic,2024-06-20,88.7,False,https://lifearchitect.substack.com/p/the-memo-special-edition-openai-o1
+MMLU,o1-preview,OpenAI,2024-09-12,90.8,True,https://github.com/openai/simple-evals
+MMLU,o1,OpenAI,2024-12-05,91.8,True,https://github.com/openai/simple-evals
+MMLU,GPT-4.1,OpenAI,2025-04-14,90.2,False,https://github.com/openai/simple-evals
+GPQA Diamond,GPT-4 (few-shot CoT),OpenAI,2023-03-14,38.8,True,https://arxiv.org/abs/2311.12022
+GPQA Diamond,Claude 3 Opus,Anthropic,2024-03-04,48,True,https://epoch.ai/data-insights/open-vs-closed-frontier
+GPQA Diamond,Claude 3 Opus (self-reported),Anthropic,2024-03-04,50.4,False,https://klu.ai/glossary/gpqa-eval
+GPQA Diamond,GPT-4 Turbo,OpenAI,2024-04-09,47,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,GPT-4o (self-reported),OpenAI,2024-05-13,53.6,False,https://klu.ai/glossary/gpqa-eval
+GPQA Diamond,Claude 3.5 Sonnet (Jun 2024),Anthropic,2024-06-20,56,True,https://epoch.ai/data-insights/open-vs-closed-frontier
+GPQA Diamond,Claude 3.5 Sonnet (self-reported),Anthropic,2024-06-20,59.4,False,https://klu.ai/glossary/gpqa-eval
+GPQA Diamond,o1-mini,OpenAI,2024-09-12,62,True,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,GPT-4o (Nov 2024),OpenAI,2024-11-20,48,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,o1,OpenAI,2024-12-05,77,True,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,o1 (self-reported),OpenAI,2024-12-05,78,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,DeepSeek-R1,DeepSeek,2025-01-20,72,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,o3-mini (high),OpenAI,2025-01-31,74,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,Claude 3.7 Sonnet (thinking),Anthropic,2025-02-24,80,True,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,GPT-4.5,OpenAI,2025-02-27,69,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,Gemini 2.5 Pro (Mar 2025),Google,2025-03-25,84,True,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,o3,OpenAI,2025-04-16,82,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,o3 (self-reported),OpenAI,2025-04-16,83.3,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Claude Opus 4,Anthropic,2025-05-22,76,False,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,Gemini 2.5 Pro (06-05),Google,2025-06-05,85,True,https://epoch.ai/data-insights/ai-capabilities-over-past-year
+GPQA Diamond,Grok 4,xAI,2025-07-09,87,True,https://epoch.ai/benchmarks/gpqa-diamond
+GPQA Diamond,Grok 4 (self-reported),xAI,2025-07-09,87.5,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Claude Opus 4.1,Anthropic,2025-08-05,77.3,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5 (high),OpenAI,2025-08-07,86.2,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Sonnet 4.5,Anthropic,2025-09-29,82.3,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.1 (high),OpenAI,2025-11-12,87.6,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 3 Pro (self-reported),Google,2025-11-18,91.9,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Claude Opus 4.5,Anthropic,2025-11-24,86,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.2 (xhigh),OpenAI,2025-12-11,91.4,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.2 Thinking (self-reported),OpenAI,2025-12-11,92.4,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Claude Opus 4.6,Anthropic,2026-02-05,90.5,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 3 Deep Think (self-reported),Google,2026-02-12,93.8,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Gemini 3.1 Pro Preview (high),Google,2026-02-19,94.4,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.4 (xhigh),OpenAI,2026-03-05,93.3,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.4 Pro (xhigh),OpenAI,2026-03-05,94.6,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Opus 4.7 (xhigh),Anthropic,2026-04-16,90.2,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Opus 4.7 (self-reported),Anthropic,2026-04-16,94.2,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,GPT-5.5 (self-reported),OpenAI,2026-04-23,93.6,False,https://theresanaiforthat.com/benchmark/gpqa-diamond/
+GPQA Diamond,Claude Opus 4.8 (max),Anthropic,2026-05-28,91,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Fable 5 (max),Anthropic,2026-06-09,85.9,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-5.6 Sol (max),OpenAI,2026-07-09,93.5,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Opus 5 (max),Anthropic,2026-07-23,93.9,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-6 Astra (max),OpenAI,2026-09-03,95.8,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,"GPT-6 Astra (xhigh, AA)",OpenAI,2026-09-03,96.3,False,https://www.artificialanalysis.ai/evaluations/gpqa-diamond
+GPQA Diamond,Claude Opus 5.5 (max),Anthropic,2026-09-22,90.6,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Sonnet 5.5 (max),Anthropic,2026-09-28,95.6,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 4 Argon (high),Google,2026-09-30,96.4,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 4 Carbon (high),Google,2026-10-28,96.5,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Claude Fable 5.2 (max),Anthropic,2026-11-09,93.9,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 4 Hydrogen (xhigh),Google,2026-11-12,96.8,True,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,GPT-6.2 Astra (max),OpenAI,2026-11-17,96.8,False,https://pydantic.dev/models/benchmarks/gpqa/
+GPQA Diamond,Gemini 4 Neon (xhigh),Google,2026-11-18,96.3,False,https://pydantic.dev/models/benchmarks/gpqa/
+MMLU-Pro,Claude 3 Sonnet,Anthropic,2024-03-04,56.8,True,https://arxiv.org/abs/2406.01574
+MMLU-Pro,Claude 3 Opus,Anthropic,2024-03-04,68.5,True,https://arxiv.org/abs/2406.01574
+MMLU-Pro,GPT-4 Turbo,OpenAI,2024-04-09,63.7,False,https://arxiv.org/abs/2406.01574
+MMLU-Pro,Llama 3 70B Instruct,Meta,2024-04-18,56.2,False,https://arxiv.org/abs/2406.01574
+MMLU-Pro,GPT-4o,OpenAI,2024-05-13,72.6,True,https://arxiv.org/abs/2406.01574
+MMLU-Pro,Gemini 1.5 Pro,Google,2024-05-14,69,False,https://arxiv.org/abs/2406.01574
+MMLU-Pro,Claude 3.5 Sonnet (Jun 2024),Anthropic,2024-06-20,76.1,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Llama 3.1 405B Instruct,Meta,2024-07-23,73.3,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,o1-mini,OpenAI,2024-09-12,80.3,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude 3.5 Sonnet (Oct 2024),Anthropic,2024-10-22,78,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,o1,OpenAI,2024-12-05,89.3,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,DeepSeek V3,DeepSeek,2024-12-26,75.9,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,DeepSeek R1,DeepSeek,2025-01-20,84,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,o3-mini,OpenAI,2025-01-31,79.4,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude 3.7 Sonnet (thinking),Anthropic,2025-02-24,84,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,GPT-4.5,OpenAI,2025-02-27,86.1,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Gemini 2.5 Pro Exp (03-25),Google,2025-03-25,84.5,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,GPT-4.1,OpenAI,2025-04-14,81.8,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,o3 (high),OpenAI,2025-04-16,85,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude Opus 4 (thinking),Anthropic,2025-05-22,87.3,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Gemini 2.5 Pro,Google,2025-06-17,86,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Grok 4,xAI,2025-07-09,87,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,GPT-5 (high),OpenAI,2025-08-07,87.1,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude Sonnet 4.5 (thinking),Anthropic,2025-09-29,87.4,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Gemini 3 Pro Preview (high),Google,2025-11-18,89.8,False,https://artificialanalysis.ai/evaluations/mmlu-pro
+MMLU-Pro,Gemini 3 Pro,Google,2025-11-18,90.1,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude Opus 4.5 (thinking),Anthropic,2025-11-24,87.3,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,GPT-5.2,OpenAI,2025-12-11,87.4,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Claude Opus 4.6 (thinking),Anthropic,2026-02-05,89.1,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,Gemini 3.1 Pro,Google,2026-02-19,91.2,True,https://llmrun.dev/benchmark/mmlu-pro?show=all
+MMLU-Pro,GPT-5.4,OpenAI,2026-03-05,87.5,False,https://llmrun.dev/benchmark/mmlu-pro?show=all
+FrontierMath,Best of six launch models,various,2024-10-22,2,True,https://arxiv.org/abs/2411.04872
+FrontierMath,"o3 (preview, OpenAI-run)",OpenAI,2024-12-20,25.2,False,https://the-decoder.com/openai-quietly-funded-independent-math-benchmark-before-setting-record-with-o3/
+FrontierMath,"o3 (Epoch-run, v1)",OpenAI,2025-04-16,10,True,https://techcrunch.com/2025/04/20/openais-o3-ai-model-scores-lower-on-a-benchmark-than-the-company-initially-implied
+FrontierMath,"o4-mini (Epoch-run, v1)",OpenAI,2025-04-16,17,True,https://www.techrepublic.com/article/news-openai-generative-ai-models-frontiermath-score/
+FrontierMath,Gemini 2.5 Pro,Google,2025-06-05,24.6,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 4.1,Anthropic,2025-08-05,12.6,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5 (high),OpenAI,2025-08-07,55.4,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Sonnet 4.5,Anthropic,2025-09-29,23.9,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5 Pro (high),OpenAI,2025-10-06,55.8,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Gemini 3 Pro (v1),Google,2025-11-18,38,False,https://epoch.ai/benchmarks/frontiermath-tiers-1-3-v1
+FrontierMath,Claude Opus 4.5,Anthropic,2025-11-24,34.4,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.2 (xhigh),OpenAI,2025-12-11,67.4,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.2 Pro (xhigh),OpenAI,2025-12-11,74,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 4.6 (max),Anthropic,2026-02-05,66,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Gemini 3.1 Pro,Google,2026-02-19,59.6,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.4 (xhigh),OpenAI,2026-03-05,78.6,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.4 Pro (xhigh),OpenAI,2026-03-05,82.5,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 4.7 (max),Anthropic,2026-04-16,70.2,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.5 (xhigh),OpenAI,2026-04-23,85.3,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.5 Pro (xhigh),OpenAI,2026-04-23,87.7,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 4.8 (max),Anthropic,2026-05-28,80,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Fable 5 (max),Anthropic,2026-06-09,87,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-5.6 Sol (max),OpenAI,2026-07-09,89.1,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 5 (max),Anthropic,2026-07-23,85.6,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Fable 5.1 (max),Anthropic,2026-09-01,90.2,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-6 Astra (max),OpenAI,2026-09-03,93.7,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Opus 5.5 (max),Anthropic,2026-09-22,91.2,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Sonnet 5.5 (max),Anthropic,2026-09-28,88.8,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Gemini 4 Argon (high),Google,2026-09-30,86,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Gemini 4 Carbon (high),Google,2026-10-28,90.5,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Claude Fable 5.2 (max),Anthropic,2026-11-09,95.1,True,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,GPT-6.2 Astra (max),OpenAI,2026-11-17,92.6,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+FrontierMath,Gemini 4 Neon (xhigh),Google,2026-11-18,91.2,False,https://www.benchleader.com/benchmarks/frontiermath_t1_3
+HLE,Gemini 1.5 Pro (002),Google,2024-09-24,4.6,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude 3.5 Sonnet (Oct 2024),Anthropic,2024-10-22,4.08,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-4o (Nov 2024),OpenAI,2024-11-20,2.72,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,o1,OpenAI,2024-12-05,7.96,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,DeepSeek-R1,DeepSeek,2025-01-20,8.5,True,https://arxiv.org/abs/2501.14249
+HLE,Gemini 2.0 Flash Thinking,Google,2025-01-21,6.56,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,o3-mini (high),OpenAI,2025-01-31,13.4,True,https://arxiv.org/abs/2501.14249
+HLE,Claude 3.7 Sonnet (thinking),Anthropic,2025-02-24,8.04,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-4.5 Preview,OpenAI,2025-02-27,5.44,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Gemini 2.5 Pro Exp (Mar 2025),Google,2025-03-25,18.16,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-4.1,OpenAI,2025-04-14,5.4,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,o3 (high),OpenAI,2025-04-16,20.32,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Opus 4 (thinking),Anthropic,2025-05-22,10.72,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Gemini 2.5 Pro (06-05),Google,2025-06-05,21.64,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Grok 4,xAI,2025-07-09,24.5,True,https://casrai.org/guides/humanitys-last-exam
+HLE,Claude Opus 4.1 (thinking),Anthropic,2025-08-05,11.52,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-5,OpenAI,2025-08-07,25.32,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Sonnet 4.5 (thinking),Anthropic,2025-09-29,13.72,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-5 Pro,OpenAI,2025-10-06,31.64,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Gemini 3 Pro,Google,2025-11-18,37.52,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Opus 4.5 (thinking),Anthropic,2025-11-24,25.2,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-5.2,OpenAI,2025-12-11,27.8,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Kimi K2.5,Moonshot AI,2026-01-27,24.37,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,"Claude Opus 4.6 (thinking, max)",Anthropic,2026-02-05,34.44,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Gemini 3.1 Pro (thinking high),Google,2026-02-19,46.44,True,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-5.4 Pro,OpenAI,2026-03-05,44.32,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Muse Spark,Meta,2026-04-08,40.56,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Opus 4.7,Anthropic,2026-04-16,36.2,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,GPT-5.5,OpenAI,2026-04-23,41.4,False,https://www.datacamp.com/blog/claude-fable-5
+HLE,Claude Opus 4.8,Anthropic,2026-05-28,49.8,False,https://www.datacamp.com/blog/claude-fable-5
+HLE,Claude Fable 5,Anthropic,2026-06-09,55.5,True,https://artificialanalysis.ai/evaluations/humanitys-last-exam
+HLE,Claude Fable 5 (self-reported),Anthropic,2026-06-09,59,False,https://www.datacamp.com/blog/claude-fable-5
+HLE,Claude Opus 5,Anthropic,2026-07-23,54.9,False,https://artificialanalysis.ai/evaluations/humanitys-last-exam
+HLE,Claude Fable 5.1 (xhigh),Anthropic,2026-09-01,46.5,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Fable 5.1 (max),Anthropic,2026-09-01,59.1,True,https://artificialanalysis.ai/de/evaluations/humanitys-last-exam
+HLE,Claude Fable 5.1 (self-reported),Anthropic,2026-09-01,60.9,False,https://emergent.sh/learn/claude-fable-5-1-benchmarks
+HLE,GPT-6 Astra,OpenAI,2026-09-03,54.8,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Sonnet 5.5 (xhigh),Anthropic,2026-09-28,46.12,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Haiku 5.5,Anthropic,2026-10-07,30.12,False,https://labs.scale.com/leaderboard/humanitys_last_exam
+HLE,Claude Fable 5.2 (max),Anthropic,2026-11-09,74.3,True,https://artificialanalysis.ai/evaluations/humanitys-last-exam
+HLE-Diamond,Claude Opus 5,Anthropic,2026-07-23,38.6,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,Claude Opus 5 (AA),Anthropic,2026-07-23,44.8,True,https://atlas.village.dev/benchmarks/hle-diamond
+HLE-Diamond,Claude Fable 5.1,Anthropic,2026-09-01,51.3,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,"Claude Fable 5.1 (max, AA)",Anthropic,2026-09-01,60.1,True,https://officechai.com/ai/gemini-4-argon-tops-new-hle-diamond-benchmark-on-closed-ended-research-questions/
+HLE-Diamond,GPT-6 Astra,OpenAI,2026-09-03,60.6,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,"GPT-6 Astra (max, AA)",OpenAI,2026-09-03,63.8,True,https://artificialanalysis.ai/evaluations/hle-diamond
+HLE-Diamond,Claude Opus 5.5,Anthropic,2026-09-22,55,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,"Claude Opus 5.5 (max, AA)",Anthropic,2026-09-22,67.9,True,https://artificialanalysis.ai/evaluations/hle-diamond
+HLE-Diamond,Claude Sonnet 5.5,Anthropic,2026-09-28,37.5,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,"Claude Sonnet 5.5 (max, AA)",Anthropic,2026-09-28,53.3,False,https://officechai.com/ai/gemini-4-argon-tops-new-hle-diamond-benchmark-on-closed-ended-research-questions/
+HLE-Diamond,Gemini 4 Argon,Google,2026-09-30,53.2,False,https://labs.scale.com/leaderboard/hle-diamond
+HLE-Diamond,Gemini 4 Carbon (high),Google,2026-10-28,63.2,False,https://benchlm.ai/benchmarks/scale-hle-diamond
+HLE-Diamond,"Gemini 4 Carbon (high, AA)",Google,2026-10-28,69.1,True,https://metarix.io/hle-diamond-leaderboard
+HLE-Diamond,Claude Fable 5.2 (high),Anthropic,2026-11-09,72.4,False,https://benchlm.ai/benchmarks/scale-hle-diamond
+HLE-Diamond,"Claude Fable 5.2 (max, AA)",Anthropic,2026-11-09,80.2,True,https://artificialanalysis.ai/evaluations/hle-diamond
+HLE-Diamond,GPT-6.2 Astra (high),OpenAI,2026-11-17,66.9,False,https://benchlm.ai/benchmarks/scale-hle-diamond
+HLE-Diamond,Gemini 4 Neon (high),Google,2026-11-18,65.3,False,https://benchlm.ai/benchmarks/scale-hle-diamond

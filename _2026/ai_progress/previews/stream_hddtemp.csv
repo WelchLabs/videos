@@ -1,0 +1,94 @@
+block,start,end,seconds,tokens,label
+0,00:00:00:15,00:00:06:03,5.59,2422,System prompt
+1,00:00:06:06,00:00:22:12,16.19,4329,Tool definitions (7)
+2,00:00:22:16,00:00:24:11,1.84,339,Task
+3,00:00:24:21,00:00:25:02,0.36,26,Model call 1 · thinking
+4,00:00:25:06,00:00:25:15,0.30,19,Model call 1 · message
+5,00:00:25:19,00:00:26:02,0.44,28,Tool call · bash
+6,00:00:26:15,00:00:26:20,0.16,63,Tool result · bash
+7,00:00:27:00,00:00:27:09,0.29,14,Model call 2 · thinking
+8,00:00:27:13,00:00:27:20,0.25,17,Tool call · read
+9,00:00:27:24,00:00:28:07,0.45,32,Tool call · bash
+10,00:00:28:21,00:00:33:18,4.91,1355,Tool result · read
+11,00:00:33:22,00:00:34:01,0.31,140,Tool result · bash
+12,00:00:34:12,00:00:34:20,0.29,16,Model call 3 · thinking
+13,00:00:34:24,00:00:35:03,0.32,21,Model call 3 · message
+14,00:00:35:07,00:00:35:19,0.40,25,Tool call · bash
+15,00:00:35:23,00:00:36:06,0.43,26,Tool call · bash
+16,00:00:36:19,00:00:36:28,0.31,100,Tool result · bash
+17,00:00:37:02,00:00:40:05,3.09,887,Tool result · bash
+18,00:00:40:15,00:00:41:06,0.69,52,Model call 4 · thinking
+19,00:00:41:09,00:00:41:19,0.32,21,Model call 4 · message
+20,00:00:41:23,00:00:42:10,0.58,41,Tool call · bash
+21,00:00:42:14,00:00:43:09,0.84,61,Tool call · bash
+22,00:00:43:22,00:00:43:24,0.06,29,Tool result · bash
+23,00:00:43:28,00:00:44:01,0.09,50,Tool result · bash
+24,00:00:44:11,00:00:44:19,0.26,12,Model call 5 · thinking
+25,00:00:44:23,00:00:45:09,0.53,36,Tool call · bash
+26,00:00:45:22,00:00:48:15,2.75,1183,Tool result · bash
+27,00:00:48:25,00:00:55:12,6.55,611,Model call 6 · thinking
+28,00:00:55:15,00:00:55:25,0.31,21,Model call 6 · message
+29,00:00:55:28,00:00:56:14,0.54,41,Tool call · bash
+30,00:00:56:18,00:00:57:11,0.75,60,Tool call · bash
+31,00:00:57:24,00:00:58:04,0.34,61,Tool result · bash
+32,00:00:58:08,00:00:58:20,0.41,184,Tool result · bash
+33,00:00:59:01,00:01:11:25,12.82,1194,Model call 7 · thinking
+34,00:01:11:29,00:01:12:10,0.38,27,Model call 7 · message
+35,00:01:12:14,00:01:13:02,0.61,42,Tool call · bash
+36,00:01:13:06,00:01:14:28,1.73,126,Tool call · bash
+37,00:01:15:11,00:01:15:15,0.12,70,Tool result · bash
+38,00:01:15:18,00:01:16:09,0.69,198,Tool result · bash
+39,00:01:16:20,00:01:28:04,11.50,969,Model call 8 · thinking
+40,00:01:28:08,00:01:29:17,1.31,105,Model call 8 · message
+41,00:01:29:21,00:01:29:29,0.26,16,Tool call · read
+42,00:01:30:12,00:01:37:06,6.78,2049,Tool result · read
+43,00:01:37:16,00:01:46:28,9.38,787,Model call 9 · thinking
+44,00:01:47:01,00:01:47:29,0.93,77,Model call 9 · message
+45,00:01:48:03,00:01:48:26,0.79,63,Tool call · bash
+46,00:01:49:00,00:01:49:13,0.43,31,Tool call · bash
+47,00:01:49:26,00:01:55:14,5.59,3219,Tool result · bash
+48,00:01:55:18,00:01:55:26,0.28,160,Tool result · bash
+49,00:01:56:07,00:02:00:03,3.88,288,Model call 10 · thinking
+50,00:02:00:07,00:02:01:10,1.10,86,Model call 10 · message
+51,00:02:01:13,00:02:02:22,1.29,198,Tool call · edit homeassistant/components/hddtemp/sensor.py
+52,00:02:03:05,00:02:03:06,0.03,6,Tool result · edit
+53,00:02:03:17,00:02:03:24,0.25,13,Model call 11 · thinking
+54,00:02:03:28,00:02:05:22,1.81,182,Tool call · edit homeassistant/components/hddtemp/sensor.py
+55,00:02:06:06,00:02:06:07,0.03,6,Tool result · edit
+56,00:02:06:17,00:02:07:05,0.61,40,Model call 12 · thinking
+57,00:02:07:09,00:02:07:20,0.35,18,Model call 12 · message
+58,00:02:07:23,00:02:08:03,0.32,48,Tool call · edit homeassistant/components/hddtemp/__init__.py (rejected by the tool)
+59,00:02:08:16,00:02:08:17,0.03,23,Tool result · edit
+60,00:02:08:28,00:02:09:12,0.48,29,Model call 13 · thinking
+61,00:02:09:16,00:02:09:23,0.25,17,Tool call · read
+62,00:02:10:07,00:02:10:15,0.28,47,Tool result · read
+63,00:02:10:26,00:02:11:00,0.16,3,Model call 14 · thinking
+64,00:02:11:04,00:02:11:14,0.32,48,Tool call · edit homeassistant/components/hddtemp/__init__.py
+65,00:02:11:27,00:02:11:28,0.03,6,Tool result · edit
+66,00:02:12:09,00:02:15:10,3.04,194,Model call 15 · thinking
+67,00:02:15:13,00:02:15:24,0.36,22,Model call 15 · message
+68,00:02:15:28,00:02:17:08,1.34,184,Tool call · edit tests/components/hddtemp/test_sensor.py
+69,00:02:17:22,00:02:17:23,0.03,6,Tool result · edit
+70,00:02:18:03,00:02:18:13,0.34,15,Model call 16 · thinking
+71,00:02:18:17,00:02:20:17,2.00,292,Tool call · edit tests/components/hddtemp/test_sensor.py
+72,00:02:21:01,00:02:21:01,0.03,6,Tool result · edit
+73,00:02:21:12,00:02:21:21,0.29,16,Model call 17 · thinking
+74,00:02:21:24,00:02:22:03,0.29,17,Model call 17 · message
+75,00:02:22:06,00:02:22:22,0.52,31,Tool call · bash
+76,00:02:22:26,00:02:23:26,1.03,72,Tool call · bash
+77,00:02:24:10,00:02:24:12,0.06,24,Tool result · bash
+78,00:02:24:15,00:02:24:16,0.03,2,Tool result · bash
+79,00:02:24:27,00:02:25:09,0.40,24,Model call 18 · thinking
+80,00:02:25:12,00:02:25:22,0.31,18,Model call 18 · message
+81,00:02:25:25,00:02:26:13,0.60,42,Tool call · bash
+82,00:02:26:17,00:02:26:26,0.32,21,Tool call · bash
+83,00:02:27:10,00:02:27:11,0.03,5,Tool result · bash
+84,00:02:27:14,00:02:27:18,0.12,61,Tool result · bash
+85,00:02:27:29,00:02:28:18,0.63,43,Model call 19 · thinking
+86,00:02:28:21,00:02:29:01,0.33,19,Model call 19 · message
+87,00:02:29:05,00:02:29:16,0.39,23,Tool call · read
+88,00:02:30:00,00:02:32:16,2.53,594,Tool result · read
+89,00:02:32:26,00:02:33:20,0.79,55,Model call 20 · thinking
+90,00:02:33:24,00:02:39:03,5.32,420,Model call 20 · message
+91,00:02:40:03,00:02:40:18,0.50,0,note
+92,00:02:40:22,00:02:41:14,0.75,0,Grader · runs after the agent exits

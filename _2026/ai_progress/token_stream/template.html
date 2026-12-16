@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<base href="__BASE__">
+<title>__TITLE__</title>
+<style>
+/* Everything is laid out on a 1920x1080 stage (storyboard pixels, like the manim scenes). Colors: quote_card.py, p17_22.py */
+:root{
+  --bg:#1d1d1d;
+  --harness:#948678;   /* CHILL_BROWN */
+  --task:#f4ebd9;      /* FRESH_TAN */
+  --model:#ff6900;     /* MIMO_ORANGE */
+  --env:#65c8d0;       /* BLUE, as in p11_12.py */
+  --grader:#419c52;    /* GREEN_OK */
+  --add:#419c52; --del:#d73b2f;
+  --mono:"SF Mono", ui-monospace, Menlo, monospace;
+  --sans:"Open Sans", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:var(--bg);transform-origin:0 0;
+  font:22px/31px var(--mono);font-variant-ligatures:none}
+
+/* the stream: blocks are absolutely positioned by the script; the stream slides up under #view */
+#view{position:absolute;left:0;top:0;width:1480px;bottom:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 36px);mask-image:linear-gradient(transparent,#000 36px)}
+#stream{position:absolute;left:110px;top:0;width:1340px}
+.blk{position:absolute;left:0;right:0;padding-left:24px;color:var(--fg)}
+.blk .edge{position:absolute;left:0;top:0;width:4px;background:var(--c)}
+.blk header{display:flex;gap:16px;align-items:baseline;height:32px;font:600 17px/30px var(--sans);color:var(--c);
+  letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.blk header .meta{color:var(--harness);font-weight:500;letter-spacing:0;text-transform:none}
+.blk .body{position:relative;margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.ln{white-space:pre;min-height:31px;position:relative}
+.ln::before{content:"";position:absolute;left:-20px;right:0;top:0;bottom:0;background:var(--c);opacity:var(--flash,0)}
+.dl{white-space:pre-wrap;min-height:31px}
+.a-harness{--c:var(--harness);--fg:#948678}
+.a-task{--c:var(--task);--fg:var(--task)}
+.a-model{--c:var(--model);--fg:var(--model)}
+.k-think{--fg:#b98a66;font-style:italic}
+.a-env{--c:var(--env);--fg:#9fc4c6}
+.a-grader{--c:var(--grader);--fg:#9cc2a3}
+.k-call .body{padding:12px 18px}
+.k-call .box{position:absolute;left:24px;right:0;top:34px;background:#2b231d;border:1.5px solid #6b3f1f;border-radius:8px}
+.k-call header{margin-bottom:2px}
+.dl{color:var(--fg)}.dl.add{--fg:#63b873}.dl.del{--fg:#ea6459}.dl.ctx,.dl.gap{--fg:var(--harness)}
+.note{position:absolute;left:0;right:0;font:500 20px/30px var(--sans);color:var(--harness);border-top:1.5px dashed #55504a;padding:18px 0 0}
+.shot{display:block;max-width:900px;max-height:560px;margin-top:10px;border-radius:6px}
+.cap{font:500 17px/26px var(--sans);color:var(--harness)}
+#cursor{position:absolute;width:13px;height:26px;background:var(--model);display:none}
+
+/* whole-session strip on the left */
+#map{position:absolute;left:44px;top:40px;bottom:40px;width:26px;display:flex;flex-direction:column}
+#map div.seg{min-height:1px}
+#play{position:absolute;left:-7px;right:-7px;height:3px;background:#fff}
+
+/* legend, bottom right */
+#legend{position:absolute;right:56px;bottom:40px;width:300px;display:flex;flex-direction:column;gap:16px;font-family:var(--sans)}
+#legend div{position:relative;padding-left:35px}
+#legend i{position:absolute;left:0;top:4px;width:21px;height:21px;border-radius:4px;background:var(--c)}
+#legend b{display:block;font-size:21.6px;line-height:29px;font-weight:600;color:var(--task)}
+#legend small{display:block;font-size:15.2px;line-height:21px;font-weight:500;color:var(--harness)}
+
+/* preview player, never in renders */
+#ui{position:fixed;left:12px;right:12px;bottom:8px;display:flex;gap:12px;align-items:center;font:13px var(--sans);color:#aaa;z-index:9}
+#ui input{flex:1}
+</style></head>
+<body>
+<div id="stage">
+  <div id="view"><div id="stream">__STREAM__<div id="cursor"></div></div></div>
+  <div id="map"><div id="play"></div></div>
+  <div id="legend">
+    <div style="--c:var(--harness)"><i></i><b>Harness</b><small>system prompt, tool definitions</small></div>
+    <div style="--c:var(--task)"><i></i><b>Task</b></div>
+    <div style="--c:var(--model)"><i></i><b>Model</b><small>thinking, messages, tool calls</small></div>
+    <div style="--c:var(--env)"><i></i><b>Environment</b><small>tool results</small></div>
+    <div style="--c:var(--grader)"><i></i><b>Grader</b><small>not in the stream</small></div>
+  </div>
+</div>
+<div id="ui"><span id="clock"></span><input type="range" id="scrub" min="0" step="0.01"></div>
+<script>
+// The page is a pure function of time: seek(t) draws the state at t seconds, in any order. render.py calls it per frame;
+// opened in a browser it plays itself (space = pause, arrows = skip 2 s, drag the slider).
+const CFG = __CFG__, TOK = __TOK__;        // TOK: token count per block, from the source page
+const $ = id => document.getElementById(id), LINE = 31;
+const stream = $('stream'), cursor = $('cursor');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - (1 - x) ** 3;
+
+// ------------------------------------------------------------------ split text into the pieces that arrive one by one
+function tokenize(root){                     // model text: rough token-sized chunks, each a span
+  const texts = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while(n = w.nextNode()) texts.push(n);
+  for(const n of texts){
+    const f = document.createDocumentFragment();
+    for(const s of n.data.match(/\n+| ?[A-Za-z]{1,8}| ?\d{1,3}|[ \t]+| ?[^\sA-Za-z\d]{1,3}/g) || []){
+      const e = document.createElement('span'); e.className = 'tk'; e.textContent = s; f.append(e); }
+    n.replaceWith(f);
+  }
+  return [...root.querySelectorAll('.tk')];
+}
+function splitLines(pre){                    // everything else: one div per line as wrapped on screen
+  const node = pre.firstChild, text = pre.textContent, r = document.createRange(), out = [];
+  const top = k => { r.setStart(node, k); r.setEnd(node, k + 1); return r.getBoundingClientRect().top; };
+  let a = 0;
+  for(const raw of text.replace(/\n$/, '').split('\n')){
+    const end = a + raw.length; let s = a;
+    while(s < end){
+      const y = top(s); let lo = s, hi = end - 1;                         // last character on the same line as s
+      while(lo < hi){ const m = (lo + hi + 1) >> 1; if(top(m) < y + LINE / 2) lo = m; else hi = m - 1; }
+      out.push(text.slice(s, lo + 1)); s = lo + 1;
+    }
+    if(!raw.length) out.push('');
+    a = end + 1;
+  }
+  pre.replaceChildren(...out.map(s => { const d = document.createElement('div'); d.className = 'ln'; d.textContent = s; return d; }));
+  return [...pre.children];
+}
+
+// ------------------------------------------------------------------ layout + schedule
+let blocks = [], T = 0, cam, NCAM = 120;
+function build(){
+  // 1. split (reads and writes are kept apart per block), 2. stack the blocks, 3. give everything a start time
+  blocks = [...stream.querySelectorAll('.blk, .note')].map((el, i) => {
+    const b = {el, i, items: [], note: el.classList.contains('note')};
+    b.model = el.classList.contains('a-model'); b.env = el.classList.contains('a-env') || el.classList.contains('a-grader');
+    b.tok = b.note ? 0 : TOK[+el.dataset.i].tok; b.label = b.note ? 'note' : TOK[+el.dataset.i].label;
+    return b; });
+  for(const b of blocks){
+    if(b.note) continue;
+    b.head = b.el.querySelector('header'); b.meta = b.el.querySelector('.meta'); b.metaText = b.meta.textContent;
+    b.edge = b.el.insertBefore(document.createElement('div'), b.el.firstChild); b.edge.className = 'edge';
+    if(b.el.classList.contains('k-call')){ b.box = b.el.insertBefore(document.createElement('div'), b.el.firstChild); b.box.className = 'box'; }
+    const body = b.el.querySelector('.body');
+    b.parts = b.model ? tokenize(body) : [...(body.textContent ? splitLines(body) : []), ...b.el.querySelectorAll('.shot, .cap')];
+  }
+  let y = 40;
+  for(const b of blocks){
+    b.y = y; b.el.style.top = y + 'px'; b.h = b.el.offsetHeight; y += b.h + 20;
+    if(b.note) y += 6;
+  }
+  const path = [[0, 0]];                     // (time, y of the writing position): what the camera follows
+  let t = CFG.start_hold, prev = null;
+  for(const b of blocks){
+    const o = b.el.getBoundingClientRect(), k = stageScale();
+    if(prev) t += b.note ? CFG.gap_grader : b.model && !prev.model ? CFG.gap_think : b.env && prev.model ? CFG.gap_tool : CFG.gap_block;
+    b.t0 = t; path.push([t, b.y]);
+    if(b.note){ t += .5; b.t1 = t; prev = b; continue; }
+    if(b.model) t += CFG.model_lead;
+    b.rows = [];                             // (time, bottom) per line, drives the edge and box growing
+    let last = -1;
+    for(const el of b.parts){
+      const rs = el.getClientRects(), q = rs[rs.length - 1] || o, top = (q.top - o.top) / k, bottom = (q.bottom - o.top) / k;
+      const it = {el, t0: t, s: -1, right: (q.right - o.left) / k, top, blank: !el.textContent.trim()};
+      const dt = b.model ? 1 / CFG.tps : Math.max(1, (bottom - top) / LINE) / CFG.lps;
+      if(!(b.model && it.blank) && top > last + LINE / 2){ b.rows.push([t, bottom, b.model ? .12 : dt]); last = top; path.push([t, b.y + bottom]); }
+      b.items.push(it); t += dt;
+    }
+    b.t1 = t; prev = b; path.push([t, b.y + b.h]);
+  }
+  T = t + CFG.end_hold;
+  // camera: keep the writing position at head_y of the view, then smooth in time, looking cam_lead
+  // seconds ahead so a fast block that stops suddenly can't run off the bottom
+  const view = $('view').clientHeight, n = Math.ceil(T * NCAM) + 1, raw = new Float64Array(n); let j = 0;
+  for(let i = 0; i < n; i++){ const s = i / NCAM;
+    while(j < path.length - 1 && path[j + 1][0] <= s) j++;
+    const [ta, ya] = path[j], [tb, yb] = path[j + 1] || path[j], f = tb > ta ? clamp((s - ta) / (tb - ta)) : 1;
+    raw[i] = Math.max(0, ya + (yb - ya) * f - CFG.head_y * view); }
+  const lead = Math.round(CFG.cam_lead * NCAM), R = Math.round(3 * CFG.cam_smooth * NCAM), ker = []; let sum = 0;
+  for(let i = -R; i <= R; i++){ const v = Math.exp(-.5 * (i / (CFG.cam_smooth * NCAM)) ** 2); ker.push(v); sum += v; }
+  cam = new Float64Array(n);
+  for(let i = 0; i < n; i++){ let a = 0; for(let d = -R; d <= R; d++) a += ker[d + R] * raw[clamp(i + d + lead, 0, n - 1)]; cam[i] = a / sum; }
+  // strip on the left: one segment per block, height = tokens
+  for(const b of blocks){ if(b.note) continue;
+    b.seg = document.createElement('div'); b.seg.className = 'seg'; b.seg.style.background = getComputedStyle(b.el).getPropertyValue('--c');
+    b.seg.style.flex = b.tok ? b.tok + ' 0 0' : '0 0 12px'; if(!b.tok) b.seg.style.marginTop = '8px'; $('map').append(b.seg); }
+  for(const b of blocks) if(b.seg){ b.sy = b.seg.offsetTop; b.sh = b.seg.offsetHeight; }
+}
+const stageScale = () => $('stage').getBoundingClientRect().width / 1920;
+
+// ------------------------------------------------------------------ draw the state at time t
+const DPR = () => window.devicePixelRatio || 1;
+function seek(t){
+  const x = clamp(t, 0, T) * NCAM, i = Math.min(Math.floor(x), cam.length - 1), c0 = cam[i], c1 = cam[Math.min(i + 1, cam.length - 1)];
+  const cy = Math.round((c0 + (c1 - c0) * (x - i)) * DPR()) / DPR(), vh = $('view').clientHeight;
+  stream.style.transform = `translateY(${-cy}px)`;
+  let cur = null, shown = false;
+  for(const b of blocks){
+    if(t >= b.t0 && !b.note) cur = b;
+    const on = t >= b.t0 && b.y < cy + vh && b.y + b.h > cy;
+    if(b.on !== on){ b.on = on; b.el.style.display = on ? '' : 'none'; }
+    if(b.seg){ const o = t >= b.t0 ? 1 : .3; if(b.so !== o) b.seg.style.opacity = b.so = o; }
+    if(!on) continue;
+    const a = ease(clamp((t - b.t0) / .25));
+    if(b.note){ b.el.style.opacity = a; continue; }
+    b.head.style.opacity = a;
+    // edge (and the tool call box) grow to the line being written
+    let h = 32 * a;
+    for(let k = 0; k < b.rows.length && b.rows[k][0] <= t; k++){ const [rt, rb, rd] = b.rows[k]; h += (rb - h) * ease(clamp((t - rt) / rd)); }
+    const fin = ease(clamp((t - b.t1 + .12) / .12)); h += (b.h - h) * fin;
+    b.edge.style.height = h + 'px';
+    if(b.box){ const bh = h - 34 + 12 * (1 - fin); b.box.style.display = b.rows.length && t >= b.rows[0][0] ? '' : 'none'; b.box.style.height = Math.max(0, bh) + 'px'; }
+    if(b.model){                              // the token count ticks up while the model writes
+      const s = t >= b.t1 ? b.metaText : '≈' + Math.round(b.tok * clamp((t - b.t0) / (b.t1 - b.t0))).toLocaleString('en-US') + ' tokens';
+      if(b.ms !== s) b.meta.textContent = b.ms = s; }
+    const D = b.model ? CFG.token_glow : CFG.line_glow; let head = null;
+    for(const it of b.items){
+      const age = t - it.t0, s = age < 0 ? 0 : age >= D ? 2 : 1;
+      if(s) head = it;
+      if(s === it.s && s !== 1) continue;
+      it.s = s; const st = it.el.style;
+      if(s === 0){ st.opacity = 0; continue; }
+      if(s === 2){ st.opacity = ''; st.color = ''; st.textIndent = ''; st.removeProperty('--flash'); continue; }
+      const f = age / D;
+      if(b.model){ st.opacity = clamp(.45 + age / .08); st.color = `color-mix(in srgb, #fff6e6 ${Math.round(100 * (1 - f) ** 1.5)}%, var(--fg))`; }
+      else { st.opacity = ease(clamp(f * 2));
+        if(b.env){ st.textIndent = (-26 * (1 - ease(clamp(f * 1.6)))).toFixed(2) + 'px';   // the text slides in, its flash stays put
+          st.setProperty('--flash', (.3 * (1 - f) ** 2).toFixed(3)); } }
+    }
+    if(b.model && t < b.t1){                  // block cursor while the model is writing
+      shown = true; const x0 = b.box ? 42 : 24, nl = head && /\n$/.test(head.el.textContent);
+      cursor.style.left = (head && !nl ? head.right + 3 : x0) + 'px';
+      cursor.style.top = (b.y + (head ? head.top + (nl ? LINE * head.el.textContent.length : 0) : 32 + (b.box ? 14 : 0)) + (head ? 1 : 2)) + 'px';
+    }
+  }
+  cursor.style.display = shown ? 'block' : 'none';
+  const f = cur ? clamp((t - cur.t0) / (cur.t1 - cur.t0)) : 0;
+  $('play').style.top = (cur ? cur.sy + f * cur.sh : 0) + 'px';
+}
+
+const ready = (async () => {
+  await document.fonts.ready;
+  document.querySelectorAll('img').forEach(i => i.loading = 'eager');
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  build(); seek(0);
+  return {duration: T, blocks: blocks.map(b => ({i: b.i, label: b.label, tok: b.tok, t0: b.t0, t1: b.t1}))};
+})();
+
+// ------------------------------------------------------------------ preview player
+if(location.hash === '#render') $('ui').remove();
+else ready.then(() => {
+  const fit = () => { $('stage').style.transform = `scale(${Math.min(innerWidth / 1920, innerHeight / 1080)})`; }; fit(); addEventListener('resize', fit);
+  let t = 0, on = true, last = performance.now(); $('scrub').max = T;
+  $('scrub').oninput = e => { t = +e.target.value; };
+  addEventListener('keydown', e => { if(e.key === ' '){ on = !on; e.preventDefault(); } if(e.key === 'ArrowRight') t += 2; if(e.key === 'ArrowLeft') t -= 2; t = clamp(t, 0, T); });
+  (function loop(now){ if(on) t = clamp(t + (now - last) / 1000 || t, 0, T); last = now; seek(t); $('scrub').value = t;
+    const c = blocks.filter(b => b.t0 <= t).pop(); $('clock').textContent = `${t.toFixed(1)} / ${T.toFixed(1)} s · block ${c ? c.i : 0}`; requestAnimationFrame(loop); })(last);
+});
+</script>
+</body></html>

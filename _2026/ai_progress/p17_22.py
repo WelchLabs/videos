@@ -16,6 +16,12 @@ P19 (class P19): two parts. Storyboards p17_22-03 and -04.
           their parameter counts; pause; OpenAI o1 comes in (yellow). Then everything clears.
   part 2  supervised learning vs reinforcement learning, the whole panel coming in at once
 
+P21 (class P21): picks the timeline back up. Storyboards p17_22-05 and -06.
+  beat 1  DeepSeek-R1 lands on the timeline (blue), with the DeepSeek logo above its name
+  beat 2  the timeline drops down, the logo and name shrink up into a blue box, and the example training problem
+          writes on in the box
+  beat 3  pause, then the answer writes on
+
 The scores are read off the chart in the announcement (values printed in the bars). Positions are storyboard pixels
 (1920x1080). Timings are class attributes on P17.
 """
@@ -382,4 +388,113 @@ class P19(Scene):
         self.play(*[FadeOut(m) for m in self.mobjects], run_time=self.CLEAR)
         draw, fade = build_learning_panel()
         self.play(*[ShowCreation(m) for m in draw], *[FadeIn(m) for m in fade], run_time=self.PANEL_IN)
+        self.wait(self.END_HOLD)
+
+
+# ============================================================================= P21
+DEEPSEEK_BLUE = "#4d6bfe"
+DEEPSEEK = ("DeepSeek-R1", date(2025, 1, 20))
+# On the storyboards GPT-4 sits further left than its real date. At its real date it is right under where DeepSeek's
+# label and the box go, so both are raised to clear it: the label by 75 px, the box by BOX_UP.
+DS_NAME_Y = 416.0                               # baseline of the name while it sits on the timeline
+DS_LOGO_1 = (314.0, 91.38)                      # logo above the name: center y, height (-05)
+BOX_UP = 55
+DROP = 66.06                                    # how far the timeline moves down for -06
+
+# the box (-06)
+BOX = (1296.13, 201.59 - BOX_UP, 490.81, 338.98, 20.91)  # x, y, w, h, corner radius
+BOX_OPACITY = 0.2
+DS_LOGO_2 = (1432.24, 266.77 - BOX_UP, 63.82)   # center x, center y, height
+DS_NAME_2 = (27.94, 1340.15, 338.02 - BOX_UP)   # size, x, baseline
+PROBLEM = ["Use 3, 3, 5, 5 and the four basic", "math operations to make 24."]
+PROBLEM_SIZE, PROBLEM_X, PROBLEM_Y, PROBLEM_LEAD = 28, 1339.24, 388.11 - BOX_UP, 33.6
+ANSWER_TEX = R"(5 \times 5) - (3/3) = 25 - 1 = 24"
+ANSWER_X, ANSWER_Y = 1342.97, 473.7 - BOX_UP    # left edge, vertical center
+TEX_CAP = 0.683                                 # Computer Modern cap height / em
+
+
+def tex_scale(size):
+    """Scale that makes TeX output `size` storyboard pixels (so text and math match Illustrator's point size)."""
+    return TEX_CAP * size * PX / TexText("H").get_height()
+
+
+def tex_line(string, size, x, y, color=WHITE_INK):
+    """A line of text set by TeX (Computer Modern), left edge at x, baseline at y."""
+    full = TexText("H" + string)
+    full.scale(TEX_CAP * size * PX / full[0].get_height())
+    t = VGroup(*full[1:])
+    t.shift(np.array([P(x, 0)[0] - t.get_left()[0], P(0, y)[1] - full[0].get_bottom()[1], 0.0]))
+    return t.set_fill(color, 1).set_stroke(width=0)
+
+
+def deepseek_logo(cx, cy, height):
+    logo = SVGMobject(str(HERE / "icons" / "deepseek.svg"))
+    logo.set_fill(DEEPSEEK_BLUE, 1).set_stroke(width=0)
+    return logo.set_height(height * PX).move_to(P(cx, cy))
+
+
+class P21(Scene):
+    default_camera_config = dict(background_color=BACKGROUND)
+    GPT_NAME_COLOR = CHILL_BROWN
+    START_HOLD = 1.0
+    DEEPSEEK_IN = 1.2
+    HOLD_DEEPSEEK = 3.0
+    TO_BOX = 1.6              # timeline drops, logo + name shrink into the box
+    PROBLEM_IN = 1.8
+    HOLD_PROBLEM = 3.0        # the pause before the answer
+    ANSWER_IN = 1.6
+    END_HOLD = 5.0
+
+    def construct(self):
+        # ---------------------------------------------------------------- the timeline as P19 left it
+        t = build_timeline()
+        timeline = VGroup(t["line"], t["tip"], t["ticks"], t["years"],
+                          *[VGroup(m["stem"], m["dot"], m["name"], m["sub"]) for m in t["models"]])
+        for m, spec in zip(t["models"], TIMELINE_MODELS):       # here the GPT names + dots step back; o1 keeps its yellow
+            if spec[4] == WHITE_INK:
+                m["name"].set_fill(self.GPT_NAME_COLOR)
+                m["dot"].set_fill(self.GPT_NAME_COLOR)
+        self.add(timeline, t["footnote"])
+        self.wait(self.START_HOLD)
+
+        # ---------------------------------------------------------------- beat 1: DeepSeek-R1 on the timeline
+        x = date_x(DEEPSEEK[1])
+        dot = Circle(radius=8 * PX).set_fill(DEEPSEEK_BLUE, 1).set_stroke(width=0).move_to(P(x, LINE_Y))
+        stem = stroke(Line(P(x, LINE_Y - 8), P(x, DS_NAME_Y + 14)), CHILL_BROWN, STEM_PX, 0.8)
+        name = px_text(DEEPSEEK[0], NAME_SIZE_19, 0, DS_NAME_Y, weight=NAME_WEIGHT_19, color=DEEPSEEK_BLUE)
+        name.shift((P(x + 2, 0)[0] - name.get_right()[0]) * RIGHT)      # right edge at the stem: no room to its right
+        logo = deepseek_logo(name.get_center()[0] / PX + 960, *DS_LOGO_1)
+        self.play(GrowFromCenter(dot), ShowCreation(stem), FadeIn(name, shift=10 * PX * UP),
+                  FadeIn(logo, shift=10 * PX * UP), run_time=self.DEEPSEEK_IN)
+        self.wait(self.HOLD_DEEPSEEK)
+
+        # ---------------------------------------------------------------- beat 2: into the box
+        bx, by, bw, bh, br = BOX
+        box = RoundedRectangle(width=bw * PX, height=bh * PX, corner_radius=br * PX)
+        box.set_fill(DEEPSEEK_BLUE, BOX_OPACITY).set_stroke(width=0).move_to(P(bx + bw / 2, by + bh / 2))
+        box.save_state()
+        box.scale(0.9).set_fill(opacity=0)
+        down = DROP * PX * DOWN
+        size, nx, ny = DS_NAME_2
+        asterisk = t["models"][3]["sub"][-1]                            # the * goes with the footnote
+        self.add(box, logo, name)
+        self.play(
+            timeline.animate.shift(down), dot.animate.shift(down),
+            FadeOut(t["footnote"], shift=down), FadeOut(asterisk, shift=down),
+            Transform(stem, stroke(Line(P(x, LINE_Y + DROP - 8), P(x, by + bh)), CHILL_BROWN, STEM_PX, 0.8)),
+            Restore(box),
+            logo.animate.set_height(DS_LOGO_2[2] * PX).move_to(P(DS_LOGO_2[0], DS_LOGO_2[1])),
+            Transform(name, px_text(DEEPSEEK[0], size, nx, ny, weight=NAME_WEIGHT_19, color=DEEPSEEK_BLUE)),
+            run_time=self.TO_BOX,
+        )
+        problem = VGroup(*[tex_line(line, PROBLEM_SIZE, PROBLEM_X, PROBLEM_Y + k * PROBLEM_LEAD)
+                           for k, line in enumerate(PROBLEM)])
+        self.play(LaggedStart(*[Write(line, stroke_width=1.0, lag_ratio=0.08) for line in problem], lag_ratio=0.9),
+                  run_time=self.PROBLEM_IN)
+        self.wait(self.HOLD_PROBLEM)
+
+        # ---------------------------------------------------------------- beat 3: the answer
+        answer = Tex(ANSWER_TEX).set_fill(WHITE_INK, 1).scale(tex_scale(PROBLEM_SIZE))
+        answer.move_to(P(ANSWER_X, ANSWER_Y), aligned_edge=LEFT)
+        self.play(Write(answer, stroke_color=WHITE_INK, stroke_width=1.0), run_time=self.ANSWER_IN)
         self.wait(self.END_HOLD)
