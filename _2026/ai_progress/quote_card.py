@@ -386,9 +386,12 @@ class QuoteCard(Group):
 
     def count_up(self, run_time=1.6):
         def update(group, alpha):
+            alpha = anim.rate_func(alpha)               # UpdateFromAlphaFunc leaves this to us; at() delays it this way
             for c in group:
                 c.set_value(c.final * alpha)
-        return UpdateFromAlphaFunc(self.counters, update, run_time=run_time, rate_func=ease_out)
+                c.set_fill(opacity=float(np.clip(4 * alpha, 0, 1)))        # set_value makes new digits, so fade here
+        anim = UpdateFromAlphaFunc(self.counters, update, run_time=run_time, rate_func=ease_out)
+        return anim
 
     def intro(self, run_time=2.6, who=True):
         """Avatar and name, then the quote line by line, then the footer while the counts tick up. All the beats

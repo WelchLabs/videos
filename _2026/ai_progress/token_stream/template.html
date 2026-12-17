@@ -36,11 +36,11 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 .a-harness{--c:var(--harness);--fg:#948678}
 .a-task{--c:var(--task);--fg:var(--task)}
 .a-model{--c:var(--model);--fg:var(--model)}
-.k-think{--fg:#b98a66;font-style:italic}
+.k-think{--fg:color-mix(in srgb, var(--model) 45%, #80a5bb);font-style:italic}
 .a-env{--c:var(--env);--fg:#9fc4c6}
 .a-grader{--c:var(--grader);--fg:#9cc2a3}
 .k-call .body{padding:12px 18px}
-.k-call .box{position:absolute;left:24px;right:0;top:34px;background:#2b231d;border:1.5px solid #6b3f1f;border-radius:8px}
+.k-call .box{position:absolute;left:24px;right:0;top:34px;background:color-mix(in srgb, var(--model) 8%, #1d1d1d);border:1.5px solid color-mix(in srgb, var(--model) 35%, #1d1d1d);border-radius:8px}
 .k-call header{margin-bottom:2px}
 .dl{color:var(--fg)}.dl.add{--fg:#63b873}.dl.del{--fg:#ea6459}.dl.ctx,.dl.gap{--fg:var(--harness)}
 .note{position:absolute;left:0;right:0;font:500 20px/30px var(--sans);color:var(--harness);border-top:1.5px dashed #55504a;padding:18px 0 0}
@@ -63,6 +63,7 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 /* preview player, never in renders */
 #ui{position:fixed;left:12px;right:12px;bottom:8px;display:flex;gap:12px;align-items:center;font:13px var(--sans);color:#aaa;z-index:9}
 #ui input{flex:1}
+__STYLE__
 </style></head>
 <body>
 <div id="stage">
@@ -73,7 +74,7 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
     <div style="--c:var(--task)"><i></i><b>Task</b></div>
     <div style="--c:var(--model)"><i></i><b>Model</b><small>thinking, messages, tool calls</small></div>
     <div style="--c:var(--env)"><i></i><b>Environment</b><small>tool results</small></div>
-    <div style="--c:var(--grader)"><i></i><b>Grader</b><small>not in the stream</small></div>
+    <div style="--c:var(--grader)"><i></i><b>Grader</b><small>__GRADER__</small></div>
   </div>
 </div>
 <div id="ui"><span id="clock"></span><input type="range" id="scrub" min="0" step="0.01"></div>
@@ -171,7 +172,8 @@ function build(){
   // strip on the left: one segment per block, height = tokens
   for(const b of blocks){ if(b.note) continue;
     b.seg = document.createElement('div'); b.seg.className = 'seg'; b.seg.style.background = getComputedStyle(b.el).getPropertyValue('--c');
-    b.seg.style.flex = b.tok ? b.tok + ' 0 0' : '0 0 12px'; if(!b.tok) b.seg.style.marginTop = '8px'; $('map').append(b.seg); }
+    const last = b === blocks[blocks.length - 1] && !b.tok;                     // the grader after the end sits apart
+    b.seg.style.flex = last ? '0 0 12px' : Math.max(b.tok, 1) + ' 0 0'; if(last) b.seg.style.marginTop = '8px'; $('map').append(b.seg); }
   for(const b of blocks) if(b.seg){ b.sy = b.seg.offsetTop; b.sh = b.seg.offsetHeight; }
 }
 const stageScale = () => $('stage').getBoundingClientRect().width / 1920;
@@ -199,7 +201,7 @@ function seek(t){
     b.edge.style.height = h + 'px';
     if(b.box){ const bh = h - 34 + 12 * (1 - fin); b.box.style.display = b.rows.length && t >= b.rows[0][0] ? '' : 'none'; b.box.style.height = Math.max(0, bh) + 'px'; }
     if(b.model){                              // the token count ticks up while the model writes
-      const s = t >= b.t1 ? b.metaText : '≈' + Math.round(b.tok * clamp((t - b.t0) / (b.t1 - b.t0))).toLocaleString('en-US') + ' tokens';
+      const s = t >= b.t1 ? b.metaText : b.metaText.replace(/[\d,]+/, Math.round(b.tok * clamp((t - b.t0) / (b.t1 - b.t0))).toLocaleString('en-US'));
       if(b.ms !== s) b.meta.textContent = b.ms = s; }
     const D = b.model ? CFG.token_glow : CFG.line_glow; let head = null;
     for(const it of b.items){

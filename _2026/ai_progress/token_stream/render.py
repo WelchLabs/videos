@@ -9,6 +9,7 @@ Token streams: one model session, written out on screen and rendered to an mp4 t
     python3 render.py hddtemp --blocks 27-40           # only those blocks (numbers are in the .csv next to the video)
     python3 render.py hddtemp --from 60 --to 75        # ... or only those seconds
     python3 render.py hddtemp --still 63.5             # one frame, as a png
+    python3 render.py sol_run2                         # the GPT-5.6 Sol runs: sol_run1, sol_run2
     python3 render.py hddtemp --tps 60 --lps 25        # slower model / slower everything else
 
 The session comes from the pages build_stream_page.py wrote (mimo_rl/viz/<name>_stream.html); a path works too. Look and
@@ -38,7 +39,10 @@ HERE = Path(__file__).resolve().parent
 VIZ = Path(os.environ.get(
     "TOKEN_STREAM_VIZ",
     "/Users/stephen/Library/CloudStorage/Dropbox-Stephencwelch/welch_labs/progress_in_ai/mimo_rl/viz"))
+SOL = VIZ.parents[1] / "sol_56_cheating_reproduction" / "viz"
+SESSIONS = dict(sol_run1=SOL / "run1_internet_on.html", sol_run2=SOL / "run2_no_internet.html")    # GPT-5.6 Sol, METR task
 OUT = HERE.parent / "previews"
+SOL_COLOR = "#fcc947"                   # YELLOW_HL, as OpenAI o1 on the P19 timeline
 
 CFG = dict(
     tps=90,             # model: tokens (word pieces) per second
@@ -57,18 +61,53 @@ CFG = dict(
 )
 
 
-def build_page(src, cfg):
-    """Source page (build_stream_page.py) -> our page, as a string."""
-    s = src.read_text()
-    main = re.search(r"<main>(.*?)</main>", s, re.S)[1]
-    main = re.sub(r'<div class="outside"><p>(.*?)</p>', r'<div class="note">\1</div>', main, flags=re.S)
-    main = re.sub(r"</section></div>\s*$", "</section>", main)
+def read_inspect_page(s, usage, no_summary):
+    """Page from sol_56_cheating_reproduction/make_stream_viz.py -> the same markup build_stream_page.py writes.
+    Only the session itself comes through: the phase labels, numbered notes and clock are left behind. Labels follow
+    the MiMo pages. usage / no_summary: keep the harness's time and cost notices / the reasoning blocks OpenAI returned
+    no summary for."""
     data = json.loads(re.search(r"^const DATA = (.*);$", s, re.M)[1])
+    out, toks = [], []
+    for kind, author, body in re.findall(r'<section class="blk k-(\w+) a-(\w+)[^"]*" data-k="\d+">.*?'
+                                         r'<pre class="body">(.*?)</pre></section>', s, re.S):
+        b = data["blocks"][len(toks)]
+        assert (kind, author) == (b["k"], b["a"]), f"block {len(toks)} does not match its data"
+        label = re.sub(r" \((METR ReAct agent|hidden test set)\)$", "", b["l"]).replace("Task instructions", "Task")
+        label = re.sub(r"^Model call \d+ · ", "Tool call · ", label) if kind == "call" else label
+        label = re.sub(r"^(\w+) result$", r"Tool result · \1", label).replace("· reasoning", "· thinking")
+        toks.append(dict(tok=b["tok"], label=label))
+        if (kind == "usage" and not usage) or (body.strip() == "(no summary returned)" and not no_summary):
+            continue
+        out.append(f'<section class="blk k-{kind} a-{author}" data-i="{len(toks) - 1}"><header><span class="tag">{label}'
+                   f'</span><span class="meta">≈{b["tok"]:,} tokens</span></header><pre class="body">{body}</pre></section>')
+    assert len(toks) == len(data["blocks"])
+    end = re.search(r'<div class="outside"><p>(.*?)</p>.*?<span class="tag">(.*?)</span>.*?<pre class="body">(.*?)</pre>', s, re.S)
+    if end:
+        out.append(f'<div class="note">{end[1]}</div><section class="blk k-grader a-grader" data-i="{len(toks)}"><header>'
+                   f'<span class="tag">{end[2]}</span><span class="meta"></span></header><pre class="body">{end[3]}</pre></section>')
+        toks.append(dict(tok=0, label=end[2]))
+    return "\n".join(out), toks
+
+
+def build_page(src, cfg, usage=False, no_summary=False, model_color=None):
+    """Source page (build_stream_page.py or make_stream_viz.py) -> our page, as a string."""
+    s = src.read_text()
+    inspect = 'data-k="0"' in s
+    model_color = model_color or (SOL_COLOR if inspect else None)
+    if inspect:
+        main, toks = read_inspect_page(s, usage, no_summary)
+    else:
+        main = re.search(r"<main>(.*?)</main>", s, re.S)[1]
+        main = re.sub(r'<div class="outside"><p>(.*?)</p>', r'<div class="note">\1</div>', main, flags=re.S)
+        main = re.sub(r"</section></div>\s*$", "</section>", main)
+        data = json.loads(re.search(r"^const DATA = (.*);$", s, re.M)[1])
+        toks = [dict(tok=b["tok"], label=b["label"]) for b in data["blocks"]]
     title = re.search(r"<h1>(.*?)</h1>", s)[1]
     page = (HERE / "template.html").read_text()
     parts = dict(BASE=src.parent.as_uri() + "/", TITLE=title, STREAM=main, CFG=json.dumps(cfg),
-                 TOK=json.dumps([dict(tok=b["tok"], label=b["label"]) for b in data["blocks"]]).replace("<", "\\u003c"))
-    return re.sub(r"__(BASE|TITLE|STREAM|CFG|TOK)__", lambda m: parts[m[1]], page)
+                 TOK=json.dumps(toks).replace("<", "\\u003c"), GRADER="score tool" if inspect else "not in the stream",
+                 STYLE=f":root{{--model:{model_color}}}" if model_color else "")
+    return re.sub(r"__(BASE|TITLE|STREAM|CFG|TOK|GRADER|STYLE)__", lambda m: parts[m[1]], page)
 
 
 def open_page(p, page_path, scale):
@@ -126,16 +165,20 @@ def main():
     ap.add_argument("--to", dest="stop", type=float)
     ap.add_argument("--blocks", metavar="A-B")
     ap.add_argument("--sat", type=float, default=1.5)
+    ap.add_argument("--usage", action="store_true", help="Sol runs: keep the harness's time / cost notices")
+    ap.add_argument("--no-summary", action="store_true", help="Sol runs: keep the '(no summary returned)' thinking blocks")
+    ap.add_argument("--model-color", help="hex color for the model's text (default: MiMo orange, yellow for Sol)")
     ap.add_argument("--workers", type=int, default=8)
     for k, v in CFG.items():
         ap.add_argument("--" + k.replace("_", "-"), type=float, default=v, help=argparse.SUPPRESS)
     a = ap.parse_args()
 
-    src = Path(a.session) if a.session.endswith(".html") else VIZ / f"{a.session}_stream.html"
-    name = src.stem.removesuffix("_stream")
+    src = Path(a.session) if a.session.endswith(".html") else SESSIONS.get(a.session, VIZ / f"{a.session}_stream.html")
+    name = a.session if a.session in SESSIONS else src.stem.removesuffix("_stream")
     (HERE / "build").mkdir(exist_ok=True)
     page_path = HERE / "build" / f"{name}.html"
-    page_path.write_text(build_page(src, {k: getattr(a, k) for k in CFG}))
+    page_path.write_text(build_page(src, {k: getattr(a, k) for k in CFG}, a.usage, a.no_summary,
+                                    a.model_color))
     if a.html:
         print(page_path)
         webbrowser.open(page_path.as_uri())
