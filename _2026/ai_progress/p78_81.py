@@ -9,6 +9,8 @@ P78-81 - Euclid's proof in Lean  (ManimGL)
     manimgl _2026/ai_progress/p78_81.py TreeBeat        # beat 7 alone, from the end of beat 6
     manimgl _2026/ai_progress/p78_81.py TreeStill       # the whole tree, not animated
     manimgl _2026/ai_progress/p78_81.py KernelBeat      # beat 8 alone, from the whole tree
+    manimgl _2026/ai_progress/p78_81.py KernelStill     # the end of beat 8, not animated
+    manimgl _2026/ai_progress/p78_81.py SweepBeat       # beat 9 alone (after beat 8 in a hurry)
 
   beat 1  the proof comes in line by line
   beat 2  a box behind the statement, then one behind the proof; both fade
@@ -22,9 +24,19 @@ P78-81 - Euclid's proof in Lean  (ManimGL)
           it flies to its node in the proof tree, which fills the screen. Under a let or a have, what it claims is on
           the left, its proof on the right, and the rest of the proof in the middle
   beat 8  the tree grows around the corner where the contradiction is (not_dvd_one p pp h₂) while the rest dims; the
-          rest fades and the corner opens up into seven big nodes. Then what the kernel does with it, from the bottom:
-          the type of each leaf appears, what has to agree turns green, and what is left of the type moves up to the
-          node above. At the top, "p does not divide 1" meets "p divides 1": False
+          rest fades and the corner opens up on the right, beside the proof, which is dim but for the line the corner
+          is; a dashed line joins that line to a bracket around the corner. Then what the kernel does with it, from the
+          bottom: the lemma's type appears; for each argument, the line of the proof that defines it brightens, a
+          dashed arrow runs round from it to the leaf, the leaf's type appears, what has to agree turns green, and what
+          is left of the type moves up to the node above. At the top, "p does not divide 1" meets "p divides 1": False
+  beat 9  what is beside the corner fades and the corner goes back into the tree, which comes back whole. Then the kernel
+          goes through all of it: a dot visits the nodes in the order the kernel is done with them (everything under a
+          node, then the node), and each turns green. The types of a few show as they are found: what each "have"
+          claims, the False of the corner, and last the type of the root. Then in on the root and its type; the tree
+          fades and moves right, out a little, and the whole proof comes back on the left, its statement level with the
+          root's type; a box behind each part the two share, as behind the statement in beat 2
+The types are Lean's (p78_81_types.json, written by EuclidPrimes/ElabTypes.lean); the order is the kernel's algorithm
+replayed on this tree, not a recording of the kernel, and it visits every node, where the kernel skips repeats it has cached.
 The tree is the proof term itself, all 437 nodes of it, and which piece of the printed proof belongs to which node is what
 Lean says (p78_81_tree.json, written by EuclidPrimes/ElabTree.lean in the Lean project).
 Mathlib's proof that there are infinitely many primes (Nat.exists_infinite_primes), with syntax highlighting. What counts as
@@ -477,11 +489,11 @@ def build_tree(code):
 CORNER_LEAF = "Nat.Prime.not_dvd_one"                           # the corner: this, and the three applications above it
 ZOOM, ZOOM_TO, FAR = 3.0, (960, 470), 0.15                      # how much the tree grows, where the corner ends up, the rest
 # the corner, opened up: where its nodes go (pixels). f, p, pp, h2 are its leaves; a1 = f p, a2 = a1 pp, a3 = a2 h2
-CORNER = dict(f=(430, 790), p=(850, 790), a1=(640, 610), pp=(1160, 610), a2=(900, 430), h2=(1480, 430), a3=(1190, 250))
-BIG_SIZE, BIG_NODE, BIG_EDGE, BIG_RADIUS = 30, 16, 3, 14        # its labels, circles, edges
-BIG_LABEL = 52                                                  # a leaf's label is this far under it (its middle)
-TYPE_SIZE, TYPE_COLOR = 34, YELLOW_HL                           # the types the kernel works out, set by TeX
-TYPE_UNDER, TYPE_BESIDE = 118, (24, -24)                        # a leaf's type: its baseline under the leaf; an
+CORNER = dict(f=(1134, 627), p=(1390, 627), a1=(1262, 517), pp=(1580, 517), a2=(1421, 407), h2=(1777, 407), a3=(1599, 298))
+BIG_SIZE, BIG_NODE, BIG_EDGE, BIG_RADIUS = 18, 10, 2, 9         # its labels, circles, edges
+BIG_LABEL = 31                                                  # a leaf's label is this far under it (its middle)
+TYPE_SIZE, TYPE_COLOR = 21, YELLOW_HL                           # the types the kernel works out, set by TeX
+TYPE_UNDER, TYPE_BESIDE = 73, (14, -14)                         # a leaf's type: its baseline under the leaf; an
                                                                 # application's: its left end and baseline from the node
 TYPES = dict(                                                   # in pieces: what the next argument has to be, then the rest
     f=(R"$\forall\, p : \mathbb{N},$", R"$\mathrm{Prime}\ p$", R"$\to$", R"$p \nmid 1$"),
@@ -492,6 +504,41 @@ TYPES = dict(                                                   # in pieces: wha
     h2=(R"$p \mid 1$",),
     a3=(R"False",),
 )
+
+# the proof beside the corner, and what connects them (dashed)
+SIDE_CODE = (17.5, 32, 130, -44)                                # the proof: size, leading, left edge, and how far it moves down
+SIDE_LINE = 8                                                   # the line that is the corner: bright from the start
+SIDE_COLOR, SIDE_PX, SIDE_DASH, SIDE_RADIUS = "#5badb6", 2, 6, 11
+BRACKET = (977, 1005, 226, 760)                                 # around the corner's left side: its back, its ends, top, bottom
+# leaf: (the line that defines it, where its arrow runs down, where it runs across)
+SOURCES = dict(p=(1, 80, 782), pp=(3, 97, 818), h2=(7, 114, 861))
+SIDE_TIP, SIDE_UNDER = (16, 20, 15), 20                         # an arrow's tip: width, length, notch; and how far under the type
+MATHLIB = ("from Mathlib", 16, 32)                              # under the lemma's type: text, size, how far under its baseline
+
+# beat 9
+TYPES_FILE = Path(__file__).resolve().parent / "p78_81_types.json"      # the type of every node, as Lean infers it
+CHECKED = GREEN_OK                                              # a node the kernel is done with: its circle, its edge, a leaf's label
+CURSOR_PX = 11                                                  # the node it is at
+# the types that show: (the node it is written at, the node it is the type of - it appears when that one is done, TeX)
+LANDMARKS = (
+    ("/1", "/1/1", R"$\mathbb{N}$"),
+    ("/1/2", "/1/2/1", R"$n! + 1 \neq 1$"),
+    ("/1/2/2", "/1/2/2/1", R"$\mathrm{Prime}\ p$"),
+    ("/1/2/2/2/1/1/1", "/1/2/2/2/1/1/1/1", R"$p \mid n!$"),
+    ("/1/2/2/2/1/1/1/2", "/1/2/2/2/1/1/1/2/1", R"$p \mid 1$"),
+    ("/1/2/2/2/1/1/1/2/2", "/1/2/2/2/1/1/1/2/2", R"False"),
+    ("/1/2/2/2", "/1/2/2/2/1", R"$n \leq p$"),
+)
+LANDMARK_SIZE, LANDMARK_AT, LANDMARK_FADE = 17, (11, -9), 12     # TeX size; left end and baseline from the node; fades in
+                                                                # while the kernel does this many more nodes
+ROOT_SIZE, ROOT_AT = 15, (16, -11)                              # the root's type, as code: its left end and middle, from the root
+ROOT_ZOOM, ROOT_TO = 3.0, (960, 420)                           # the zoom on the root's type: how much, where its middle goes
+FADED = 0.12                                                    # the tree, once the proof is back
+END_CODE = (24, 44, 60)                                         # the proof again, on the left: size, leading, left edge
+END_TYPE = (28, 1866)                                           # the root's type beside its first line: size, right end
+# what the statement and the root's type share, and the box behind each (colors of beat 2)
+MATCH_PARTS = (("∃ p, n ≤ p ∧ Nat.Prime p", "#4a4323"), ("(n : ℕ)", "#12424a"))
+MATCH_PAD, MATCH_TALL, MATCH_RADIUS = 9, 1.55, 8                # a box: beyond the text, its height (x size), corners
 
 
 def tex_row(parts, size, x, y, color, centered=False):
@@ -543,6 +590,57 @@ def build_big(corner):
     return moves, types
 
 
+def dashed(corners, radius=SIDE_RADIUS):
+    """A dashed line through these points (pixels), with rounded corners. -> its dashes, in order"""
+    pts = [np.array(c, float) for c in corners]
+    path = [pts[0]]
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        u, v = (b - a) / np.linalg.norm(b - a), (c - b) / np.linalg.norm(c - b)
+        r = min(radius, np.linalg.norm(b - a) / 2, np.linalg.norm(c - b) / 2)
+        middle = b - r * u + r * v
+        path += [middle + r * (np.sin(t) * u - np.cos(t) * v) for t in np.linspace(0, PI / 2, 9)]
+    path = np.array(path + [pts[-1]])
+    along = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))])
+    steps = np.arange(0, along[-1] + 0.5)
+    fine = np.stack([np.interp(steps, along, path[:, 0]), np.interp(steps, along, path[:, 1])], axis=1)
+    dashes = VGroup()
+    for k in range(0, len(fine) - 1, 2 * SIDE_DASH):
+        piece = fine[k:k + SIDE_DASH + 1]
+        dashes.add(VMobject().set_points_as_corners([P(x, y) for x, y in piece]))
+    return dashes.set_fill(opacity=0).set_stroke(SIDE_COLOR, SIDE_PX * STROKE_PER_PX)
+
+
+def build_side():
+    """What is beside the corner. -> the proof, the line from it to the bracket, the two halves of the bracket,
+    {leaf: (its line of the proof, its arrow's dashes, its tip)}, the tag under the lemma"""
+    size, lead, left, down = SIDE_CODE
+    code = LeanCode(PROOF, size, lead, left)
+    code.shift(P(0, down) - P(0, 0)).set_fill(opacity=DIM)
+    code.middle += down
+    code[SIDE_LINE].set_fill(opacity=1)
+    start = lambda row: left + code.advance * (len(code.rows[row]) - len(code.rows[row].lstrip())) - WIRE_GAP     # noqa: E731
+    height = lambda row: code.middle + row * lead                                                                   # noqa: E731
+
+    back, ends, top, bottom = BRACKET
+    y = height(SIDE_LINE)
+    line = dashed([(code.end(SIDE_LINE)[0] + WIRE_GAP, y), (back, y)])
+    bracket = [dashed([(back, y), (back, edge), (ends, edge)]) for edge in (top, bottom)]
+
+    arrows = {}
+    width, length, notch = SIDE_TIP
+    for name, (row, x_down, y_across) in SOURCES.items():
+        x, tip_y = CORNER[name][0], CORNER[name][1] + TYPE_UNDER + SIDE_UNDER
+        dashes = dashed([(start(row), height(row)), (x_down, height(row)), (x_down, y_across), (x, y_across), (x, tip_y + notch)])
+        tip = Polygon(P(x, tip_y), P(x + width / 2, tip_y + length), P(x, tip_y + notch), P(x - width / 2, tip_y + length))
+        arrows[name] = (code[row], dashes, tip.set_fill(SIDE_COLOR, 1).set_stroke(width=0))
+
+    text, text_size, under = MATHLIB
+    x, y = CORNER["f"][0], CORNER["f"][1] + TYPE_UNDER + under
+    tag = px_text(text, text_size, x, y, color=CHILL_BROWN)
+    tag.shift((P(x, 0)[0] - tag.get_center()[0]) * RIGHT)
+    return code, line, bracket, arrows, tag
+
+
 def kernel_beat(scene, nodes):
     """Beat 8, from the whole tree."""
     corner = find_corner(nodes)
@@ -552,6 +650,7 @@ def kernel_beat(scene, nodes):
     rest = [m for k, m in everything.items() if k not in mine]
     middle = P(np.mean([n["x"] for n in corner.values()]), corner["a2"]["y"])
     shift = P(*ZOOM_TO) - middle
+    original = {k: m.copy() for k, m in everything.items()}     # the tree as it is now: beat 9 puts it back
 
     def dimmed(m):
         big = m.generate_target().scale(ZOOM, about_point=middle).shift(shift)
@@ -563,16 +662,24 @@ def kernel_beat(scene, nodes):
     scene.wait(scene.HOLD_ZOOM)
 
     moves, types = build_big(corner)
+    code, line, bracket, arrows, tag = build_side()
     T = scene.OPEN_UP
-    scene.play(*[at(FadeOut(m), 0, 0.5 * T, T) for m in rest], *[at(Transform(m, big), 0.2 * T, T, T) for m, big in moves])
+    scene.play(*[at(FadeOut(m), 0, 0.5 * T, T) for m in rest], *[at(Transform(m, big), 0.2 * T, T, T) for m, big in moves],
+               at(FadeIn(code), 0.5 * T, T, T))
     scene.remove(*rest)
+    T = scene.BRACKET_IN
+    scene.play(at(ShowCreation(line, rate_func=linear), 0, 0.55 * T, T),
+               *[at(ShowCreation(half, rate_func=linear), 0.55 * T, T, T) for half in bracket])
     scene.wait(scene.HOLD_OPEN)
 
     def check(function, argument, above, color=GREEN_OK, hold=scene.HOLD_CHECK):
-        """The type of the argument appears; it and what the function asks for turn green; the rest of the function's
-        type moves up to the node above."""
+        """The line that defines the argument brightens and its arrow runs round to it; its type appears; it and what the
+        function asks for turn green; the rest of the function's type moves up to the node above."""
         asks, left = types[function][0], types[function][1:]
-        scene.play(FadeIn(types[argument], 10 * PX * UP), run_time=scene.TYPE_IN)
+        row, dashes, tip = arrows[argument]
+        scene.play(row.animate.set_fill(opacity=1), run_time=scene.LINE_IN)
+        scene.play(ShowCreation(dashes, rate_func=linear), run_time=scene.ARROW_IN)
+        scene.play(FadeIn(tip), FadeIn(types[argument], 10 * PX * UP), run_time=scene.TYPE_IN)
         scene.wait(scene.HOLD_TYPE)
         scene.play(asks.animate.set_fill(color), types[argument].animate.set_fill(color), run_time=scene.AGREE)
         if left:                            # (without the arrow, if what is left is all there is above)
@@ -582,11 +689,127 @@ def kernel_beat(scene, nodes):
             scene.play(FadeIn(types[above].set_fill(color), 10 * PX * UP), run_time=scene.TYPE_IN)
         scene.wait(hold)
 
-    scene.play(FadeIn(types["f"], 10 * PX * UP), run_time=scene.TYPE_IN)
+    scene.play(FadeIn(types["f"], 10 * PX * UP), FadeIn(tag), run_time=scene.TYPE_IN)
     scene.wait(scene.HOLD_LEMMA)
     check("f", "p", "a1")
     check("a1", "pp", "a2")
     check("a2", "h2", "a3", RED_NO, 0)
+    beside = [code, line, *bracket, tag, *types.values(), *[m for _, dashes, tip in arrows.values() for m in (dashes, tip)]]
+    return everything, original, rest, beside
+
+
+def code_line(string, size, left, middle):
+    """One line of highlighted code with its left end at left and its middle at this height (pixels)."""
+    code = LeanCode(string, size, size, left)
+    code.shift(P(0, middle) - P(0, code.middle))
+    code.left_px, code.middle_px = left, middle
+    return code
+
+
+def kernel_order(nodes):
+    """The nodes in the order the kernel is done with them: everything under a node, then the node (a let or a have:
+    its type, its value, then the rest)."""
+    order = []
+
+    def visit(pos):
+        for k in range(nodes[pos]["children"]):
+            visit(f"{pos.rstrip('/')}/{k}")
+        order.append(pos)
+
+    visit("/")
+    return order
+
+
+def sweep_beat(scene, nodes, everything, original, rest, beside):
+    """Beat 9, from the end of beat 8."""
+    T = scene.TO_TREE
+    for m in rest:
+        m.become(original[id(m)])
+    back = [at(Transform(m, original[k]), 0.2 * T, T, T) for k, m in everything.items() if m not in rest]
+    scene.play(*[at(FadeOut(m), 0, 0.4 * T, T) for m in beside], *back, *[at(FadeIn(m), 0.4 * T, T, T) for m in rest])
+    tree = sorted(everything.values(), key=lambda m: (VGroup, VMobject, Circle).index(type(m)))
+    scene.remove(*tree)                 # labels, edges, circles, as the tree was built: manim draws neighbors of one kind
+    scene.add(*tree)                    # together, which is 30 times faster than one by one
+    scene.wait(scene.HOLD_BACK)
+
+    order = kernel_order(nodes)
+    when = {pos: k + 1 for k, pos in enumerate(order)}          # how many nodes are done when this one is
+    types = json.loads(TYPES_FILE.read_text())
+    marks = []
+    for at_pos, of_pos, tex in LANDMARKS:
+        n = nodes[at_pos]
+        mark = tex_line(tex, LANDMARK_SIZE, n["x"] + LANDMARK_AT[0], n["y"] + LANDMARK_AT[1], TYPE_COLOR)
+        marks.append((mark.set_fill(opacity=0), when[of_pos]))
+    root = nodes["/"]
+    small = code_line(types["/"], ROOT_SIZE, root["x"] + ROOT_AT[0], root["y"] + ROOT_AT[1])
+    marks.append((small.set_fill(opacity=0), len(order)))
+    cursor = Dot(radius=0.5 * CURSOR_PX * PX).set_fill(YELLOW_HL, 1).set_stroke(width=0).move_to(P(nodes[order[0]]["x"], nodes[order[0]]["y"]))
+    done = [0]
+
+    def sweep(cursor, alpha):
+        count = alpha * len(order)
+        while done[0] < min(int(count), len(order)):
+            n = nodes[order[done[0]]]
+            for line in (n.get("circle"), n.get("edge")):
+                if line is not None:
+                    line.set_stroke(CHECKED)
+            if not n["children"]:
+                for label in n["labels"]:
+                    label.set_fill(CHECKED)
+            done[0] += 1
+        n = nodes[order[min(int(count), len(order) - 1)]]
+        cursor.move_to(P(n["x"], n["y"]))
+        for mark, k in marks:
+            mark.set_fill(opacity=float(np.clip((count - k) / LANDMARK_FADE, 0, 1)))
+
+    scene.add(*[mark for mark, _ in marks])
+    scene.play(FadeIn(cursor), run_time=0.4)
+    scene.play(UpdateFromAlphaFunc(cursor, sweep), run_time=scene.SWEEP, rate_func=linear)
+    for mark, _ in marks:
+        mark.set_fill(opacity=1)
+    scene.wait(scene.HOLD_SWEEP)
+
+    # in on the root's type
+    width = MONO_ADVANCE * ROOT_SIZE * len(types["/"])
+    middle = np.array([small.left_px + width / 2, small.middle_px])
+    kept = [id(m) for m in (root["circle"], *root["labels"])]   # the root itself stays bright
+    behind = [*everything.values(), *[mark for mark, _ in marks[:-1]]]
+
+    def moved(m, factor, before, after, fade=False):
+        """Everything grows by this factor around the middle of the root's type, which goes from before to after."""
+        target = m.generate_target().scale(factor, about_point=P(*before)).shift(P(*after) - P(*before))
+        if fade and id(m) not in kept:
+            target.set_stroke(opacity=FADED) if type(m) in (VMobject, Circle) else target.set_fill(opacity=FADED)
+        return MoveToTarget(m)
+
+    T = scene.TO_ROOT
+    scene.play(at(FadeOut(cursor), 0, 0.2 * T, T), *[moved(m, ROOT_ZOOM, middle, ROOT_TO) for m in (*behind, small)], run_time=T)
+    scene.wait(scene.HOLD_ROOT)
+
+    # the tree fades and moves over; the proof comes back on the left, its statement level with the root's type
+    size, lead, left = END_CODE
+    proof = LeanCode(PROOF, size, lead, left)
+    type_size, right = END_TYPE
+    factor = type_size / (ROOT_SIZE * ROOT_ZOOM)
+    beside = (right - MONO_ADVANCE * type_size * len(types["/"]) / 2, proof.middle)
+    boxes = []
+    for string, color in MATCH_PARTS:
+        pair = VGroup()
+        for code, code_size, y, start in ((proof, size, proof.middle, left + proof.advance * PROOF.index(string)),
+                                          (small, type_size, proof.middle, right - MONO_ADVANCE * type_size * (len(types["/"]) - types["/"].index(string)))):
+            wide = MONO_ADVANCE * code_size * len(string)
+            box = RoundedRectangle(width=(wide + 2 * MATCH_PAD) * PX, height=MATCH_TALL * code_size * PX, corner_radius=MATCH_RADIUS * PX)
+            pair.add(box.move_to(P(start + wide / 2, y)).set_fill(color, 0).set_stroke(width=0))
+        boxes.append(pair)
+    T = scene.TO_SIDE
+    scene.add(*boxes)                                           # behind the proof and the type
+    scene.play(*[moved(m, factor, ROOT_TO, beside, fade=True) for m in behind], moved(small, factor, ROOT_TO, beside),
+               *[at(FadeIn(line), 0.5 * T, T, T) for line in proof], run_time=T)
+    scene.bring_to_front(small)
+    scene.wait(scene.HOLD_SIDE)
+    for pair in boxes:
+        scene.play(pair.animate.set_fill(opacity=1), run_time=scene.MATCH)
+        scene.wait(scene.HOLD_PART)
 
 
 def build_full():
@@ -663,11 +886,12 @@ def tree_beat(scene, tiny, arrow_in, block, arrow_out, elaborated, dots, mark):
     return nodes
 
 
-def add_tree(scene):
+def add_tree(scene=None):
     """The whole tree, as it is at the end of beat 7. -> its nodes"""
     flights, parts, nodes = build_tree(build_full())
     labels = [group.become(target) for group, target, _ in flights if target[0].get_fill_opacity() > 0]
-    scene.add(*labels, *[part for part, _ in parts])
+    if scene is not None:
+        scene.add(*labels, *[part for part, _ in parts])
     return nodes
 
 
@@ -676,6 +900,22 @@ class TreeStill(Scene):
 
     def construct(self):
         add_tree(self)
+        self.wait(1)
+
+
+class KernelStill(Scene):
+    """The end of beat 8: the proof, the corner, and everything that connects them."""
+    default_camera_config = dict(background_color=BACKGROUND)
+
+    def construct(self):
+        moves, types = build_big(find_corner(add_tree()))
+        code, line, bracket, arrows, tag = build_side()
+        for (name, k), color in {("f", 0): GREEN_OK, ("p", 0): GREEN_OK, ("a1", 0): GREEN_OK, ("pp", 0): GREEN_OK,
+                                 ("a2", 0): RED_NO, ("h2", 0): RED_NO, ("a3", 0): RED_NO}.items():
+            types[name][k].set_fill(color)
+        for row, dashes, tip in arrows.values():
+            self.add(row.set_fill(opacity=1), dashes, tip)
+        self.add(code, line, *bracket, tag, *[big for _, big in moves], *types.values())
         self.wait(1)
 
 
@@ -711,13 +951,27 @@ class P78_81(Scene):
     ZOOM_IN = 3.0             # the tree grows around the corner, the rest dims
     HOLD_ZOOM = 3.0
     OPEN_UP = 2.0             # the rest fades, the corner opens up
+    BRACKET_IN = 1.5          # the line from the proof to the corner, and the bracket around it
     HOLD_OPEN = 2.0
     TYPE_IN = 0.8             # a type appears
     HOLD_LEMMA = 6.0          # on what not_dvd_one says
+    LINE_IN = 0.6             # the line of the proof that defines an argument brightens
+    ARROW_IN = 1.5            # the arrow from it runs round to the argument
     HOLD_TYPE = 1.0           # on the type of an argument, before it is checked
     AGREE = 0.6               # the two that have to agree change color
     TYPE_UP = 1.2             # the rest of the type moves up
     HOLD_CHECK = 3.0          # after each check
+    HOLD_FALSE = 3.0
+    TO_TREE = 3.0             # everything beside the corner fades, the corner goes back into the tree, the tree comes back
+    HOLD_BACK = 2.0
+    SWEEP = 12.0              # the kernel goes through the whole tree
+    HOLD_SWEEP = 2.5
+    TO_ROOT = 3.0             # in on the root and its type
+    HOLD_ROOT = 3.0
+    TO_SIDE = 2.5             # the tree fades and moves right; the proof comes back on the left
+    HOLD_SIDE = 2.0
+    MATCH = 0.8               # a box behind a part the statement and the root's type share
+    HOLD_PART = 1.5
     END_HOLD = 20.0
 
     def construct(self):
@@ -782,7 +1036,11 @@ class P78_81(Scene):
         self.wait(self.HOLD_TREE)
 
         # ---------------------------------------------------------------- beat 8
-        kernel_beat(self, nodes)
+        state = kernel_beat(self, nodes)
+        self.wait(self.HOLD_FALSE)
+
+        # ---------------------------------------------------------------- beat 9
+        sweep_beat(self, nodes, *state)
         self.wait(self.END_HOLD)
 
 
@@ -803,4 +1061,16 @@ class KernelBeat(P78_81):
         nodes = add_tree(self)
         self.wait(1)
         kernel_beat(self, nodes)
+        self.wait(3)
+
+
+class SweepBeat(P78_81):
+    ZOOM_IN = HOLD_ZOOM = OPEN_UP = BRACKET_IN = HOLD_OPEN = TYPE_IN = HOLD_LEMMA = LINE_IN = ARROW_IN = 0.1     # beat 8, in a hurry
+    HOLD_TYPE = AGREE = TYPE_UP = HOLD_CHECK = 0.1
+
+    def construct(self):
+        nodes = add_tree(self)
+        state = kernel_beat(self, nodes)
+        self.wait(1)
+        sweep_beat(self, nodes, *state)
         self.wait(3)
